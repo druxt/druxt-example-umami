@@ -24,6 +24,9 @@ created. Both come from the package's own branch, where they are newer than
 The sockets copy takes an `origin` for the socket, or `socketsOrigin` from the
 public runtime config, so production can open it beside its CDN
 (`dist/runtime/client.js`). That change goes upstream too.
+It also has two fixes from the package's own branches: a malformed or reset
+socket request doesn't stop the server, and a refused one gives its place in
+the limit per address back (`dist/server/index.js`).
 
 Replace a directory with the npm release once one exists, and the `file:`
 entry with a version.

@@ -26,6 +26,8 @@ const { createProxyMiddleware } = require('http-proxy-middleware')
 const { previewRoute } = require('../lib/site')
 const { createDrupalProxy, isDrupalPath, waitForDrupal } = require('./drupal')
 const liveHandlers = require('./live/handlers')
+const { isReadable } = require('./readable')
+const { closeOthers } = require('./upgrades')
 const { tablePage } = require('./table-page')
 const { createStartingHandler } = require('./starting')
 
@@ -388,6 +390,10 @@ const admin = adminEntry
     )
   : null
 const server = http.createServer((req, res) => {
+  if (!isReadable(req.url)) {
+    res.writeHead(400)
+    return res.end()
+  }
   if (isDrupalPath(req.url)) return drupal(req, res)
   if (req.url === '/_regenerate') return regenerate(req, res)
   if (req.url === '/_druxt/cache/clear') return clearCache(req, res)
@@ -412,6 +418,7 @@ const server = http.createServer((req, res) => {
 })
 
 // Live updates on /_live: open pages refresh when Drupal purges.
+closeOthers(server, '/_live')
 const live = attachSockets(server, {
   path: '/_live',
   drupalUrl,
