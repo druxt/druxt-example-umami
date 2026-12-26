@@ -7187,15 +7187,15 @@ decode-uri-component@^0.2.0:
   resolved "https://registry.npmjs.org/decode-uri-component/-/decode-uri-component-0.2.0.tgz"
   integrity sha512-hjf+xovcEn31w/EUYdTXQh/8smFL/dzYjohQGEIgjyNavaJfBY2p5F527Bo1VPATxv0VYTUC2bOcXvqFwk78Og==
 
-decoupled-drupal-mock-umami@1.0.0-alpha.5:
-  version "1.0.0-alpha.5"
-  resolved "https://registry.yarnpkg.com/decoupled-drupal-mock-umami/-/decoupled-drupal-mock-umami-1.0.0-alpha.5.tgz#53e8ff34dee010189da693541b0eb544fe4a643e"
-  integrity sha512-1GYflFSmO5JGtc9Ne7YvplhIE8ByStDTA41viCo5ecYVR+ZVMIx1T3OiZ8b+C5NYTtgCBJphXiDY2ZNT4xnIvg==
+decoupled-drupal-mock-umami@1.0.0-alpha.6:
+  version "1.0.0-alpha.6"
+  resolved "https://registry.yarnpkg.com/decoupled-drupal-mock-umami/-/decoupled-drupal-mock-umami-1.0.0-alpha.6.tgz#006b89c34ac2e9d3f6a0fe85eeaa8b41e744b4c1"
+  integrity sha512-bOqrUIzy6Bj1xyaLOkF7EVZkPSkounti6Sax4np3rxR3JlmqcMXVd5tATdZwwlbQzZRXzR0/vXigb6hNzi56Sg==
 
-decoupled-drupal-mock@1.0.0-alpha.5:
-  version "1.0.0-alpha.5"
-  resolved "https://registry.yarnpkg.com/decoupled-drupal-mock/-/decoupled-drupal-mock-1.0.0-alpha.5.tgz#085338f1b79588d1a4ccb268da3f59d086df270a"
-  integrity sha512-J+rnfQ0XskVI04AhGU7qQfiK2djtsTMGSbPtUkkFXHw7VLWrn3AdiQhWiz7tm+JIZw/bdHuP7pWxGoZP8Vw7yA==
+decoupled-drupal-mock@1.0.0-alpha.6:
+  version "1.0.0-alpha.6"
+  resolved "https://registry.yarnpkg.com/decoupled-drupal-mock/-/decoupled-drupal-mock-1.0.0-alpha.6.tgz#c0a676d4f221bdf18926423dbb020d490137a329"
+  integrity sha512-EkZVCDUf05aZXUJlepBJH6GUIIMfu9v/KFrZMCZyGSoeZyv1+WKquTIOt/btN8X5O1BMXaoNg4dj3X2grrhrZg==
 
 dedent@^0.7.0:
   version "0.7.0"
