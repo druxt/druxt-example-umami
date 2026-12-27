@@ -74,6 +74,8 @@ The demo is a site without releases, so changes are grouped by date.
 
 ### Changed
 
+- The live site deploys from a `production` branch, which `1.0.x` is merged
+  into. `CONTRIBUTING.md` says how.
 - Drupal 11.5: `drupal/core-recommended` 11.5.1, up from 11.4.13.
 - The backend moves to Drupal 11, and runs without Docker for development
   and CI.

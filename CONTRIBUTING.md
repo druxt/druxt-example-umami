@@ -55,3 +55,15 @@ the way Lagoon does.
 
 [Conventional Commits](https://www.conventionalcommits.org), title only. The
 commit-msg hook checks each message before the commit exists.
+
+## Going live
+
+The live site runs from the `production` branch.
+
+| To | Do this |
+| --- | --- |
+| Put `1.0.x` live | Open a pull request from `1.0.x` into `production`, and choose **Create a merge commit** |
+| Fix the live site | Fix it on `1.0.x` first, then put `1.0.x` live |
+| Take a change back | Revert it on `1.0.x`, then put `1.0.x` live. A later merge skips what `production` reverted |
+
+A squash into `production` makes the next pull request conflict.
