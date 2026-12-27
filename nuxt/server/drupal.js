@@ -2,6 +2,7 @@
  * What the start scripts need from Drupal: a readiness check, and a proxy
  * that hands Drupal's paths to it from the frontend's own origin.
  */
+const crypto = require('crypto')
 const http = require('http')
 const https = require('https')
 
@@ -65,6 +66,33 @@ const drupalReady = async (baseUrl) => {
       (index) => (index.fileList || []).length
     )
   )
+}
+
+/**
+ * A key for the content the search index names: every item's ID and address.
+ * It changes when Drupal is installed again, or when content comes or goes,
+ * and not when only an item's words do.
+ *
+ * @param {string} baseUrl - Drupal's base URL.
+ * @returns {Promise<string>} The key, or an empty string for an unread feed.
+ */
+const searchFeedKey = async (baseUrl) => {
+  const settings = await getJson(new URL('/js-search/settings', baseUrl).href)
+  const files = Object.values((settings || {}).servers || {})
+    .flatMap((server) => Object.values(server.indexes || {}))
+    .flatMap((index) => index.fileList || [])
+  if (!files.length) return ''
+  const feeds = await Promise.all(files.map(getJson))
+  if (feeds.includes(null)) return ''
+  const items = feeds
+    .flatMap((feed) => Object.values(feed))
+    .map(({ uuid, url }) => `${uuid} ${url}`)
+    .sort()
+  return crypto
+    .createHash('sha256')
+    .update(items.join('\n'))
+    .digest('hex')
+    .slice(0, 16)
 }
 
 /**
@@ -152,4 +180,9 @@ const createDrupalProxy = (baseUrl) => {
   }
 }
 
-module.exports = { createDrupalProxy, isDrupalPath, waitForDrupal }
+module.exports = {
+  createDrupalProxy,
+  isDrupalPath,
+  searchFeedKey,
+  waitForDrupal,
+}

@@ -105,6 +105,9 @@ The demo is a site without releases, so changes are grouped by date.
 
 ### Fixed
 
+- Search results have their cards again after a deploy. The site kept the
+  search index from its earlier build, which named the content of the Drupal
+  installed before.
 - Switching language with the edit form open sometimes left an unsaved draft
   nobody made. The rich text editor rewrote the summary it was given in its
   own markup, and the form took that for an edit.
