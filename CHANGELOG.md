@@ -105,6 +105,9 @@ The demo is a site without releases, so changes are grouped by date.
 
 ### Fixed
 
+- The blocks at the top of the front page are still there after a visit to
+  another page. A block made on the way back took the saved data of another
+  page's block, and showed nothing.
 - Switching language with the edit form open sometimes left an unsaved draft
   nobody made. The rich text editor rewrote the summary it was given in its
   own markup, and the form took that for an edit.

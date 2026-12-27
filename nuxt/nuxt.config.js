@@ -135,6 +135,8 @@ export default {
     { src: '~/plugins/error-log.client.js' },
     // The frontend's own words, in the page's language.
     { src: '~/plugins/i18n.js' },
+    // A view block still shows its view on the way back to a page.
+    { src: '~/plugins/view-blocks.js' },
     // A language switch fills the store first and keeps the scroll position.
     { src: '~/plugins/lang-switch.client.js' },
     { src: '~/plugins/babelfish.client.js' },
