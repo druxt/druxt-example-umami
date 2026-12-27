@@ -1,0 +1,22 @@
+diff --git a/node_modules/druxt-views/dist/components/blocks/DruxtBlockViewsBlock.vue b/node_modules/druxt-views/dist/components/blocks/DruxtBlockViewsBlock.vue
+index 3947ae4..4572bcb 100644
+--- a/node_modules/druxt-views/dist/components/blocks/DruxtBlockViewsBlock.vue
++++ b/node_modules/druxt-views/dist/components/blocks/DruxtBlockViewsBlock.vue
+@@ -58,6 +58,17 @@ export default {
+     this.uuid = results.data[0].id
+   },
+ 
++  /**
++   * Nuxt fetch key.
++   *
++   * @param {Function} getCounter - Returns the next number for a key.
++   * @return {string} The fetch key, with the view and display the block shows.
++   */
++  fetchKey(getCounter) {
++    const parts = ['DruxtBlockViewsBlock', this.settings.id]
++    return [...parts, getCounter(parts.join(':'))].join(':')
++  },
++
+   /** */
+   computed: {
+     /**
