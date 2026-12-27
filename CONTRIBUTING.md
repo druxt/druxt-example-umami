@@ -66,4 +66,4 @@ The live site runs from the `production` branch.
 | Fix the live site | Fix it on `1.0.x` first, then put `1.0.x` live |
 | Take a change back | Revert it on `1.0.x`, then put `1.0.x` live. A later merge skips what `production` reverted |
 
-A squash into `production` makes the next pull request conflict.
+Never squash into `production`. The next pull request would list the same changes again, and could conflict with them.
