@@ -3,11 +3,12 @@ docker-compose-yaml: docker-compose.yml
 
 project: druxtjs-org-demo-umami
 
-# The whole demo is one environment: Drupal, the site and Storybook together,
-# so the production environment keeps all of it awake.
+# Each environment is the whole demo: Drupal, the site and Storybook together,
+# so production keeps all of it awake. Only production has routes of its own.
+# Any other branch, such as 1.0.x, runs on Lagoon's generated ones.
 environments:
-  # The branch of the latest Druxt line. It is the live site.
-  '1.0.x':
+  # The live site. 1.0.x is merged into it to go live: see CONTRIBUTING.md.
+  production:
     routes:
       - app:
           - umami.demo.druxtjs.org

@@ -10,7 +10,7 @@ name: CI
 
 on:
   push:
-    branches: ['1.0.x', '2.0.x']
+    branches: ['1.0.x', '2.0.x', production]
   pull_request:
 
 permissions:
