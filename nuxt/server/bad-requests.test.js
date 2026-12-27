@@ -51,12 +51,24 @@ const start = async (options) => {
         })
         .on('error', reject)
     })
-  const stop = () => {
+  const close = () => {
     sockets.close()
     return new Promise((resolve) => server.close(resolve))
   }
-  return { page, stop, upgrade }
+  return { page, upgrade, close }
 }
+
+/** Run a check against a server, and close it whether the check passes or not. */
+const withServer = async (check, options) => {
+  const { close, ...server } = await start(options)
+  try {
+    await check(server)
+  } finally {
+    // An open server keeps the run from ending. Node 16 has no `t.after`.
+    await close()
+  }
+}
+
 const KEY = `Sec-WebSocket-Key: ${randomBytes(16).toString('base64')}`
 
 test('an address that is no URL is told from one that is', () => {
@@ -66,22 +78,28 @@ test('an address that is no URL is told from one that is', () => {
     assert.equal(isReadable(url), false, url)
 })
 
-test('a socket request with an address that is no URL does not stop the server', async () => {
-  const { page, stop, upgrade } = await start()
-  assert.equal(await upgrade('//', [KEY]), '')
-  assert.equal(await page(), 200)
-  await stop()
-})
+test('a socket request with an address that is no URL does not stop the server', () =>
+  withServer(async ({ page, upgrade }) => {
+    assert.equal(await upgrade('//', [KEY]), '')
+    assert.equal(await page(), 200)
+  }))
 
-test('a socket request for any other path is closed', async () => {
-  const { stop, upgrade } = await start()
-  assert.equal(await upgrade('/elsewhere', [KEY]), '')
-  await stop()
-})
+test('a socket request for any other path is closed', () =>
+  withServer(async ({ upgrade }) => {
+    assert.equal(await upgrade('/elsewhere', [KEY]), '')
+  }))
 
-test('a refused socket gives its place back', async () => {
-  const { stop, upgrade } = await start({ maxPerAddress: 1 })
-  assert.match(await upgrade('/_live'), / 400 /)
-  assert.match(await upgrade('/_live', [KEY]), / 101 /)
-  await stop()
-})
+test('a refused socket gives its place back', () =>
+  withServer(
+    async ({ upgrade }) => {
+      assert.match(await upgrade('/_live'), / 400 /)
+      assert.match(await upgrade('/_live', [KEY]), / 101 /)
+    },
+    { maxPerAddress: 1 }
+  ))
+
+test('a socket request can name the host with the path', () =>
+  withServer(async ({ upgrade }) => {
+    assert.match(await upgrade('http://localhost/_live', [KEY]), / 101 /)
+    assert.equal(await upgrade('http://localhost/elsewhere', [KEY]), '')
+  }))
