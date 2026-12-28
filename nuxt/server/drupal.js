@@ -74,16 +74,19 @@ const drupalReady = async (baseUrl) => {
  * and not when only an item's words do.
  *
  * @param {string} baseUrl - Drupal's base URL.
- * @returns {Promise<string>} The key, or an empty string for an unread feed.
+ * @returns {Promise<string>} The key.
+ * @throws {Error} When the feed can't be read, so the caller tries again. A key
+ *   for that would be the same each time, and could keep an old index.
  */
 const searchFeedKey = async (baseUrl) => {
   const settings = await getJson(new URL('/js-search/settings', baseUrl).href)
   const files = Object.values((settings || {}).servers || {})
     .flatMap((server) => Object.values(server.indexes || {}))
     .flatMap((index) => index.fileList || [])
-  if (!files.length) return ''
   const feeds = await Promise.all(files.map(getJson))
-  if (feeds.includes(null)) return ''
+  if (!feeds.length || feeds.includes(null)) {
+    throw new Error("Drupal's search feed could not be read")
+  }
   const items = feeds
     .flatMap((feed) => Object.values(feed))
     .map(({ uuid, url }) => `${uuid} ${url}`)

@@ -53,6 +53,15 @@ test('the key changes with a reinstall, and with new content', async () => {
   assert.equal(new Set([before, reinstalled, added]).size, 3)
 })
 
+test('the key changes when an item moves or goes', async () => {
+  const before = await keyOf({ 'index-0.json': { a: recipe(1), b: recipe(2) } })
+  const moved = await keyOf({
+    'index-0.json': { a: recipe(1, { url: '/en/moved' }), b: recipe(2) },
+  })
+  const removed = await keyOf({ 'index-0.json': { a: recipe(1) } })
+  assert.equal(new Set([before, moved, removed]).size, 3)
+})
+
 test('the key stays when only the words of an item change', async () => {
   const before = await keyOf({ 'index-0.json': { a: recipe(1) } })
   const edited = await keyOf({
@@ -61,9 +70,12 @@ test('the key stays when only the words of an item change', async () => {
   assert.equal(edited, before)
 })
 
-test('a feed that cannot be read gives an empty key', async () => {
-  assert.equal(await keyOf({}), '')
-  assert.equal(await keyOf({ 'index-0.json': null }), '')
+test('a feed that cannot be read gives an error, not a key', async () => {
+  const unread = /search feed could not be read/
+  await assert.rejects(keyOf({}), unread)
+  await assert.rejects(keyOf({ 'index-0.json': null }), unread)
+  const files = { 'index-0.json': { a: recipe(1) }, 'index-1.json': null }
+  await assert.rejects(keyOf(files), unread)
 })
 
 // Nuxt looks for the variable's name in the file's text.
