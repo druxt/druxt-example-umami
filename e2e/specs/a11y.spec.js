@@ -6,6 +6,7 @@ const {
   openEdit,
   openSearch,
   openSignIn,
+  pressTool,
   RECIPE,
 } = require('./helpers')
 
@@ -76,6 +77,38 @@ test.describe('accessibility', () => {
       describe(violations),
     ).toEqual([])
   })
+
+  for (const path of ['/en', '/es']) {
+    test(`the example tools have no accessibility failures on ${path}`, async ({
+      page,
+    }) => {
+      // Four audits in one visit.
+      test.slow()
+      const passes = async (what) => {
+        const { violations } = await audit(page)
+        expect(
+          violations.map((v) => v.id),
+          `${what}\n${describe(violations)}`,
+        ).toEqual([])
+      }
+      await visit(page, path)
+      const menu = page.locator('.druxt-example-bar__menu > summary')
+      await menu.click()
+      await passes('the menu')
+      await page.keyboard.press('Escape')
+      await pressTool(page, 'components')
+      await page.locator('.druxt-example-part__box').first().focus()
+      await passes('the outlines')
+      await page.keyboard.press('Enter')
+      await page.locator('.druxt-example-panel--code').waitFor()
+      await passes('the code')
+      await page.keyboard.press('Escape')
+      await pressTool(page, 'components')
+      await pressTool(page, 'guide')
+      await page.locator('.druxt-example-panel--guide').waitFor()
+      await passes('Try it')
+    })
+  }
 
   test('the edit form and a draft have no accessibility failures', async ({
     page,

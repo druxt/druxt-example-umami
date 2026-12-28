@@ -47,9 +47,12 @@ export default ({ app, store }) => {
   const babel = () => store.state.babel
   const sectionOf = (target) =>
     target && target.closest ? target.closest('[data-babel]') : null
-  // The fish's own controls stay controls.
+  // The fish's own controls stay controls, and so do the example's tools,
+  // whose words are not the page's. A note's prose is the page's.
+  const CONTROLS =
+    '[data-babel-control], [data-druxt-example="bar"], [data-druxt-example="layer"]'
   const isControl = (target) =>
-    !!(target && target.closest && target.closest('[data-babel-control]'))
+    !!(target && target.closest && target.closest(CONTROLS))
   const fine = () => window.matchMedia('(pointer: fine)').matches
 
   // --- peeks ----------------------------------------------------------------

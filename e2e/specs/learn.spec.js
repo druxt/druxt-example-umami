@@ -1,20 +1,22 @@
 const { test, expect } = require('@playwright/test')
 const { RECIPE, visit } = require('./helpers')
 
-// The learning layer on a recipe: the view-mode switcher and the JSON:API
-// drawer. Opening the drawer must not widen the page past the viewport.
+// The learning layer on a recipe: the view-mode switcher and the note's raw
+// JSON:API. Opening that must not widen the page past the viewport.
 test.describe('learning layer', () => {
-  test('the JSON:API drawer opens without widening the page', async ({
-    page,
-  }) => {
+  test('the raw JSON:API opens without widening the page', async ({ page }) => {
     await visit(page, RECIPE)
     const fits = () =>
       page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth + 1,
       )
     expect(await fits()).toBe(true)
-    await page.locator('.jsonapi-drawer__toggle').click()
-    await expect(page.locator('.jsonapi-drawer__tree')).toBeVisible()
+    const note = page.locator('.learn-grid .druxt-example-note')
+    await note.getByRole('button', { name: 'Raw JSON:API' }).click()
+    // The recipe itself, which names its type and its title.
+    await expect(note.locator('.druxt-example-json')).toContainText(
+      'node--recipe',
+    )
     expect(await fits()).toBe(true)
   })
 
@@ -42,7 +44,7 @@ test.describe('learning layer', () => {
 
   test('the code sample in a note is not clipped', async ({ page }) => {
     await visit(page, RECIPE)
-    const sample = page.locator('.druxt-note .druxt-code').first()
+    const sample = page.locator('.druxt-example-note__sample').first()
     await expect(sample).toBeVisible()
     const [scroll, client] = await sample.evaluate((el) => [
       el.scrollWidth,

@@ -64,11 +64,11 @@
           <h2 class="go-guide__heading" v-text="$t('play.howTo')" />
           <p v-text="$t('play.rules1')" />
           <p v-text="$t('play.rules2')" />
-          <AppDruxtNote
+          <DruxtExampleNote
+            :body="$t('play.note')"
             class="go-guide__note"
-            :kicker="$t('note.howThisPageWorks')"
-            >{{ $t('play.note') }}</AppDruxtNote
-          >
+            file="pages/play/index.vue"
+          />
         </div>
 
         <div class="go-guide__kinds">

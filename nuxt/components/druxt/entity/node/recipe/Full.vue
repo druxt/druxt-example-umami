@@ -77,18 +77,20 @@
       />
 
       <div class="learn-grid__aside">
-        <AppJsonApiDrawer :path="jsonApiPath" />
-
-        <AppDruxtNote
-          title="One component file renders every recipe on this site"
-          cta="Read the Entity guide"
+        <DruxtExampleNote
+          :title="$t('note.recipeTitle')"
+          :cta="$t('note.recipeCta')"
+          file="components/druxt/entity/node/recipe/Full.vue"
           href="https://druxtjs.org/modules/entity"
-          :code="code"
+          :path="jsonApiPath"
         >
-          Drupal's <em>full</em> display mode maps to this file. Change the
-          layout here and all 24 recipes follow. The field templates, labels and
-          formatters still come from Drupal's display config.
-        </AppDruxtNote>
+          <template #body>
+            <i18n path="note.recipeBody" tag="span">
+              <template #mode><em>full</em></template>
+            </i18n>
+          </template>
+          <template #sample><AppCodeSample :code="code" /></template>
+        </DruxtExampleNote>
       </div>
     </div>
   </article>
@@ -136,11 +138,11 @@ export default {
 
     code: () =>
       [
-        '<span class="t">&lt;DruxtEntity</span>',
-        '  <span class="a">type</span>=<span class="v">"node--recipe"</span>',
-        '  <span class="a">mode</span>=<span class="v">"full"</span>',
-        '  <span class="a">:uuid</span>=<span class="v">"uuid"</span>',
-        '<span class="t">/&gt;</span>',
+        '<span class="druxt-example-code--tag">&lt;DruxtEntity</span>',
+        '  <span class="druxt-example-code--attribute">type</span>=<span class="druxt-example-code--string">"node--recipe"</span>',
+        '  <span class="druxt-example-code--attribute">mode</span>=<span class="druxt-example-code--string">"full"</span>',
+        '  <span class="druxt-example-code--attribute">:uuid</span>=<span class="druxt-example-code--string">"uuid"</span>',
+        '<span class="druxt-example-code--tag">/&gt;</span>',
       ].join('\n'),
   },
 

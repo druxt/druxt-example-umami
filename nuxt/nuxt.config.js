@@ -138,9 +138,8 @@ export default {
     // A language switch fills the store first and keeps the scroll position.
     { src: '~/plugins/lang-switch.client.js' },
     { src: '~/plugins/babelfish.client.js' },
-    { src: '~/plugins/vuex-persistedstate.client.js' },
-    // Tags every Druxt component for the dev overlay.
-    { src: '~/plugins/druxt-inspector.client.js' },
+    // Clears what earlier builds kept in the browser.
+    { src: '~/plugins/stale-storage.client.js' },
     // Keeps and previews an editor's unsaved changes.
     { src: '~/plugins/edit-drafts.client.js' },
     // An entity with an unsaved draft is not refetched on a live update.
@@ -150,7 +149,7 @@ export default {
 
   // Auto import components (https://go.nuxtjs.dev/config-components)
   // `~/components/app` is flattened so the promo components are usable as
-  // <AppDemoBar />, <AppDruxtNote />, <AppDruxtInspector /> and so on.
+  // <AppExampleBar />, <AppDruxtCta />, <AppDruxtMark /> and so on.
   components: [
     '~/components',
     { path: '~/components/app', prefix: 'App', pathPrefix: false },
@@ -242,6 +241,9 @@ export default {
         passwordSession: true,
       },
     ],
+    // The bar, the notes, "Try it" and the components overlay that every Druxt
+    // example has: see druxtExample below.
+    '@druxt/example-tools',
     // Last: it puts the site's page on the router's routes, which exist
     // once the modules above have added them. It also writes robots.txt,
     // sitemap.xml, llms.txt and llms-full.txt into the export. The mock has
@@ -309,6 +311,31 @@ export default {
       // The save confirmation.
       'ToastPlugin',
     ],
+  },
+
+  // What every Druxt example has around it. Set it to false for the site
+  // alone. The language switch is the masthead's, so the bar has none. The
+  // links are Drupal's own, from its config page, where that has them.
+  // cspell:ignore Explorador entidades
+  druxtExample: {
+    id: 'umami',
+    name: 'Umami',
+    source: 'https://github.com/druxt/druxt-example-umami',
+    branch: '1.0.x',
+    directory: 'nuxt',
+    stackblitz:
+      'https://stackblitz.com/github/druxt/druxt-example-umami/tree/1.0.x',
+    language: '~/utils/example-language.js',
+    text: '~/utils/example-text.js',
+    reset: '~/utils/example-reset.js',
+    steps: '~/guide.js',
+    links: [
+      {
+        title: { en: 'Entity Explorer', es: 'Explorador de entidades' },
+        to: '/entity-explorer',
+      },
+    ],
+    colors: { bar: '#2f495e', barText: '#ffffff', button: '#7cc5f1' },
   },
 
   // Druxt Configuration

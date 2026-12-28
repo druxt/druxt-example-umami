@@ -9,6 +9,16 @@ The demo is a site without releases, so changes are grouped by date.
 
 ### Added
 
+- "Try it", in the bar: five small changes to make in this repository, in
+  English and Spanish, each with the file, the line and the page to see it on.
+- The bar, the notes and the outlines are the tools every Druxt example
+  shares, `@druxt/example-tools`. They speak the page's language and follow it
+  when it changes. "Components" outlines each part of a page, and choosing one
+  shows the code that drew it. A note on a recipe folds out Drupal's own
+  answer for it.
+- The name in the bar opens a menu of the live Druxt examples.
+- Once a page scrolls, only the slim row of the masthead with the menu stays
+  below the bar. In a short window, or one zoomed far in, it scrolls away.
 - The Babelfish, beside the language switch, shows any part of a page in
   the other language without leaving it. With the fish on, the part under
   the pointer turns into Spanish, or English on a Spanish page, and back
@@ -105,6 +115,7 @@ The demo is a site without releases, so changes are grouped by date.
 
 ### Fixed
 
+- An anchor lands below the sticky bars, not under them.
 - Switching language with the edit form open sometimes left an unsaved draft
   nobody made. The rich text editor rewrote the summary it was given in its
   own markup, and the form took that for an edit.

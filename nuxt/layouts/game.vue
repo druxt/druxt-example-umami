@@ -3,18 +3,18 @@
        The bands the magazine closes a page with, the collections and the
        Druxt promotion, would push the game off a phone's screen. -->
   <div>
-    <AppDemoBar />
-    <client-only><AppDebugPanel /><AppDruxtInspector /></client-only>
+    <AppExampleBar />
+    <client-only><AppDebugPanel /></client-only>
 
     <!-- Same sticky masthead as the default layout. -->
-    <div class="masthead-sticky">
+    <div class="masthead-sticky sticky-top">
       <DruxtBlockRegion
         name="header"
         theme="umami"
         :wrapper="{
           class: ['masthead-wrapper'],
           component: 'b-navbar',
-          propsData: { sticky: true, toggleable: false },
+          propsData: { toggleable: false },
         }"
       />
     </div>

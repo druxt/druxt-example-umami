@@ -8,18 +8,39 @@ function watchErrors(page) {
   return errors
 }
 
-/** The dev overlay on before the page loads, as a returning visitor has it. */
+/** The overlay on before the page loads, as a returning visitor has it. */
 async function overlayOn(page) {
   await page.addInitScript(() => {
     try {
       window.localStorage.setItem(
-        'umamiUi',
-        JSON.stringify({ ui: { devOverlay: true } }),
+        'druxt-example',
+        JSON.stringify({ overlay: true, guide: false }),
       )
     } catch (e) {
       // No storage: the switch stays off.
     }
   })
+}
+
+/**
+ * Press one of the bar's switches: in the bar where it has room for them,
+ * in its menu where it doesn't.
+ *
+ * @param {'notes' | 'components' | 'guide'} name - The switch.
+ */
+async function pressTool(page, name) {
+  const inBar = page.locator(`.druxt-example-bar__${name}:visible`)
+  if (await inBar.count()) return inBar.click()
+  const menu = page.locator('.druxt-example-bar__menu')
+  await menu.locator('> summary').click()
+  // cspell:ignore Notas
+  const words = { notes: /Notes|Notas/, components: /Component/ }
+  const item = menu.locator('button', { hasText: words[name] })
+  const wasOn = (await item.getAttribute('aria-pressed')) === 'true'
+  await item.click()
+  // Turning Components on closes the menu, to show the page. The rest leave
+  // it open.
+  if (name === 'notes' || wasOn) await page.keyboard.press('Escape')
 }
 
 /** Sign in through the site's own form with the password grant. */
@@ -62,7 +83,7 @@ async function openSignIn(page) {
     await masthead.click()
   } else {
     await page.click('button[aria-label="Open menu"]')
-    await page.locator('.drawer__druxt-link', { hasText: 'Sign in' }).click()
+    await page.locator('.drawer__account-link', { hasText: 'Sign in' }).click()
   }
   // Shown, not still fading in: the field takes focus once it is.
   await page.locator('.sign-in__dialog #sign-in-name:focus').waitFor()
@@ -82,6 +103,7 @@ module.exports = {
   RECIPE,
   watchErrors,
   overlayOn,
+  pressTool,
   signIn,
   hydrated,
   visit,

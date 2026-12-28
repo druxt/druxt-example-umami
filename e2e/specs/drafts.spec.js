@@ -80,7 +80,7 @@ test.describe('drafts', () => {
     await expect(removed).toContainText('Removed')
     await expect(removed.locator('img')).toHaveAttribute(
       'src',
-      new RegExp(before)
+      new RegExp(before),
     )
     await page.locator('.draft-banner__diff-toggle').click()
     await page.locator('.page-tabs__tab').nth(1).click()
@@ -92,7 +92,7 @@ test.describe('drafts', () => {
     await page.locator('.page-tabs__tab').nth(0).click()
     await expect.poll(hero).toBe(before)
     expect(
-      await page.evaluate(() => window.localStorage.getItem('umamiDrafts'))
+      await page.evaluate(() => window.localStorage.getItem('umamiDrafts')),
     ).toBeNull()
     expect(errors).toEqual([])
   })
@@ -138,7 +138,7 @@ test.describe('drafts', () => {
     // Focus lands on the page's heading, not back at the top.
     await expect(page.locator(':focus')).toHaveCount(1)
     expect(
-      await page.evaluate(() => /^H[12]$/.test(document.activeElement.tagName))
+      await page.evaluate(() => /^H[12]$/.test(document.activeElement.tagName)),
     ).toBe(true)
     // The open form shows Drupal's title again, and a reload finds no draft.
     await expect(page.locator('#title')).toHaveValue(original)
@@ -159,7 +159,7 @@ test.describe('drafts', () => {
     await visit(page, '/es/recipes/crema-catalana')
     await expect(page.locator('.draft-banner')).toHaveCount(0)
     await expect(page.locator('h1').first()).not.toContainText(
-      'only in English'
+      'only in English',
     )
     await openEdit(page, RECIPE)
     await page.click('.edit-actions__cancel')
@@ -294,7 +294,7 @@ test.describe('drafts', () => {
     await page.keyboard.type(' Typed in the editor.')
     await page.locator('.page-tabs__tab').nth(0).click()
     await expect(page.locator('.page-tabs__pane').first()).toContainText(
-      'Typed in the editor.'
+      'Typed in the editor.',
     )
     await page.locator('.page-tabs__tab').nth(1).click()
     await page.click('.edit-actions__cancel')
@@ -320,7 +320,7 @@ test.describe('drafts', () => {
       return values
     })
     await expect(page.locator('.ck-editor__editable').first()).toHaveText(
-      'Given, not typed.'
+      'Given, not typed.',
     )
     expect(emitted).toEqual([])
     await expect(page.locator('.draft-banner')).toHaveCount(0)
@@ -330,21 +330,23 @@ test.describe('drafts', () => {
     page,
   }) => {
     await visit(page, '/en')
-    await expect(page.locator('.reset-demo__button')).toHaveCount(0)
+    const start = page.locator('.druxt-example-reset__start')
+    const menu = page.locator('.druxt-example-bar__menu > summary')
+    await expect(menu).toBeVisible()
+    await expect(start).toHaveCount(0)
     await signIn(page)
     await visit(page, '/en')
-    // In the demo bar from md up; in the drawer's Druxt block on a phone.
-    const menu = page.locator('button[aria-label="Open menu"]')
-    if (await menu.isVisible()) await menu.click()
-    await expect(page.locator('.reset-demo__button:visible')).toBeVisible()
+    // In the example bar's menu, at every width.
+    await menu.click()
+    await expect(start).toBeVisible()
     await expect(page.locator('.banner__media').first()).toBeVisible()
 
-    // The question opens in a dialog, whole, and Keep it leaves the demo be.
-    await page.locator('.reset-demo__button:visible').click()
-    const dialog = page.locator('.reset-dialog')
+    // The question opens under it, whole, and Keep it leaves the demo be.
+    await start.click()
+    const dialog = page.locator('.druxt-example-reset__dialog')
     await expect(dialog).toBeVisible()
     await expect(dialog).toContainText('for everyone')
-    await dialog.locator('.reset-dialog__no').click()
+    await dialog.locator('.druxt-example-reset__no').click()
     await expect(dialog).toBeHidden()
   })
 })

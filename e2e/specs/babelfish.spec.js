@@ -61,9 +61,7 @@ test.describe('the Babelfish, with a pointer', () => {
     await fishOn(page)
     const demo = page.locator('.site-footer__col--demo')
     await demo.hover()
-    await expect(demo.locator('.site-footer__kicker')).toHaveText(
-      'Esta demo',
-    )
+    await expect(demo.locator('.site-footer__kicker')).toHaveText('Esta demo')
     const menu = page.locator('.site-footer__col--menu')
     await menu.hover()
     await expect(menu).toHaveAttribute('lang', 'es')
@@ -129,7 +127,9 @@ test.describe('the Babelfish, with a pointer', () => {
     const track = page.locator('.carousel__track')
     const height = (await track.boundingBox()).height
     await page.locator('.carousel__slide--on .banner__summary').hover()
-    await expect(page.locator('.carousel__slide--on [data-babel-peek]')).toHaveCount(1)
+    await expect(
+      page.locator('.carousel__slide--on [data-babel-peek]'),
+    ).toHaveCount(1)
     expect((await track.boundingBox()).height).toBe(height)
 
     // Away from it, it is English again.
@@ -147,9 +147,9 @@ test.describe('the Babelfish, with a pointer', () => {
 
     const link = page.locator('.recipe-tags a').first()
     await link.hover()
-    expect(
-      await link.evaluate((el) => getComputedStyle(el).cursor),
-    ).toContain('babelfish.svg')
+    expect(await link.evaluate((el) => getComputedStyle(el).cursor)).toContain(
+      'babelfish.svg',
+    )
 
     // A click still follows it.
     await link.click()
@@ -184,7 +184,9 @@ test.describe('the Babelfish, with a pointer', () => {
     await fishOn(page)
 
     // The note under the form, from the code in the middle of it.
-    const note = page.locator('.druxt-note code', { hasText: 'contact_message' })
+    const note = page.locator('.druxt-example-note code', {
+      hasText: 'contact_message',
+    })
     // Forced: the code moves as the words around it change.
     await note.hover({ force: true })
     await expect(page.locator('[data-babel-peek]')).toContainText(
@@ -197,11 +199,15 @@ test.describe('the Babelfish, with a pointer', () => {
     await expect(title).toHaveText('Cuéntanos qué te parece')
     const copy = page.locator('.feedback__copy span')
     await copy.hover()
-    await expect(copy).toContainText('renderizado por DruxtEntityForm y validado')
+    await expect(copy).toContainText(
+      'renderizado por DruxtEntityForm y validado',
+    )
 
     // And back when the pointer moves on.
     await page.locator('.masthead__wordmark').hover()
-    await expect(copy).toContainText('rendered by DruxtEntityForm and validated')
+    await expect(copy).toContainText(
+      'rendered by DruxtEntityForm and validated',
+    )
   })
 
   test('the featured articles beside an article turn over', async ({
@@ -215,7 +221,9 @@ test.describe('the Babelfish, with a pointer', () => {
     await rail.hover()
     await expect(rail).toContainText(/Artículo\s*\d+ min de lectura/)
 
-    const title = page.locator('.article-page__more .recipe-card__title').first()
+    const title = page
+      .locator('.article-page__more .recipe-card__title')
+      .first()
     await title.scrollIntoViewIfNeeded()
     const english = await title.textContent()
     await title.hover()
@@ -278,7 +286,9 @@ test.describe('the Babelfish, by touch', () => {
     const title = page.locator('.feedback__title')
     await title.tap()
     await expect(title).toHaveText('Cuéntanos qué te parece')
-    await expect(page.getByText('Umami Food Magazine', { exact: true }).first()).toBeVisible()
+    await expect(
+      page.getByText('Umami Food Magazine', { exact: true }).first(),
+    ).toBeVisible()
 
     const copy = page.locator('.feedback__copy span')
     await copy.tap({ position: { x: 20, y: 8 } })
