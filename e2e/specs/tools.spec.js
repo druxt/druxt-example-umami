@@ -412,6 +412,10 @@ test.describe('the masthead, once the page scrolls', () => {
     await page.setViewportSize({ width: 320, height: 256 })
     await visit(page, RECIPE)
     await scrollDown(page)
-    expect((await stuck(page)).room).toBeLessThan(0)
+    // The example bar scrolls away with it, so this is from the window's top.
+    const bottom = await page.evaluate(
+      () => document.querySelector('.masthead').getBoundingClientRect().bottom,
+    )
+    expect(bottom).toBeLessThan(0)
   })
 })

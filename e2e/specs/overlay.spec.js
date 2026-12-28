@@ -46,11 +46,11 @@ test.describe('components overlay', () => {
     await overlayOn(page)
     await visit(page, '/en/contact')
     // The form fills its block and region, so the three have one outline. It
-    // names them all when the pointer is on it.
+    // names them all when the pointer is on it, each with its theme's wrapper.
     await page.locator('.form-page__title').hover()
     await expect(
       page.locator('.druxt-example-part__name', {
-        hasText: /^\s*DruxtEntityForm\s*$/,
+        hasText: /^\s*DruxtEntityForm\b/,
       }),
     ).toBeVisible()
     await expect
