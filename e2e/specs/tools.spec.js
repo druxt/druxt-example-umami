@@ -1,6 +1,13 @@
 /* cspell:disable */
 const { test, expect } = require('@playwright/test')
-const { RECIPE, openSearch, pressTool, visit } = require('./helpers')
+const {
+  ARTICLE,
+  RECIPE,
+  openEdit,
+  openSearch,
+  pressTool,
+  visit,
+} = require('./helpers')
 
 // The tools every Druxt example shares, on this one: the bar, "Try it", the
 // notes, and the components with their code. They speak the page's language,
@@ -244,6 +251,33 @@ test.describe('example tools', () => {
     await page.keyboard.press('Escape')
     await expect(field).toHaveCount(0)
     await expect(guide(page)).toBeVisible()
+  })
+
+  test('the panels come back when a dialog goes with its page', async ({
+    page,
+  }) => {
+    await openEdit(page, ARTICLE)
+    await pressTool(page, 'guide')
+    await expect(guide(page)).toBeVisible()
+    // The panel is over the button on a phone.
+    await page
+      .locator('.edit-media__actions button')
+      .first()
+      .evaluate((button) => button.click())
+    const dialog = page.locator('.modal.show')
+    await expect(dialog).toBeVisible()
+    await expect(guide(page)).toHaveCount(0)
+    await page.evaluate(() => window.$nuxt.$router.push('/en'))
+    await expect(dialog).toHaveCount(0)
+    await expect(guide(page)).toBeVisible()
+  })
+
+  test('the code sample on the front page is in colour', async ({ page }) => {
+    await visit(page, '/en')
+    const band = page.locator('.band--note')
+    await expect(
+      band.locator('.druxt-example-code--tag').first(),
+    ).toBeAttached()
   })
 
   test('the tools work on the game pages', async ({ page }) => {

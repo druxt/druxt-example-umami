@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { start } from '@druxt/example-tools/start'
+import { spare, start } from '@druxt/example-tools/start'
 import { environment, example, mockEnv } from './dev.mjs'
 
 const next = (from) => Promise.resolve(from + 1)
@@ -44,6 +44,15 @@ test('the mock takes the first free port, from its own or the one asked for', as
   assert.deepEqual(tried, [3005, 4100, 3005])
 })
 
+test('the mock leaves the site its port', async () => {
+  const port = async (argv, env = {}) =>
+    Number((await environment(env, spare, argv)).DRUXT_MOCK_PORT)
+  assert.notEqual(await port(['--port', '3005']), 3005)
+  assert.notEqual(await port([], { PORT: '3005' }), 3005)
+  const asked = { DRUXT_MOCK_PORT: '4100' }
+  assert.notEqual(await port(['-p', '4100'], asked), 4100)
+})
+
 test('on the mock the site proxies Drupal through its own origin', () => {
   assert.deepEqual(mockEnv('http://127.0.0.1:3005'), {
     BASE_URL: 'http://127.0.0.1:3005',
@@ -67,7 +76,7 @@ test('the mock serves the Umami preset with the overlay and the extension', () =
 const run = async (argv, env) => {
   const events = []
   await start(example, argv, {
-    env: await environment(env, next),
+    env: await environment(env, next, argv),
     log: () => {},
     running: () => Promise.resolve(false),
     spare: next,

@@ -140,10 +140,10 @@ import { isFront } from '~/utils/front'
 import { langcodeOf } from '~/utils/lang'
 
 const SNIPPET = [
-  "<span class='t'>&lt;DruxtBlockRegion</span>",
-  "  <span class='a'>name</span>=<span class='v'>\"banner_top\"</span>",
-  "  <span class='a'>theme</span>=<span class='v'>\"umami\"</span>",
-  "<span class='t'>/&gt;</span>",
+  "<span class='druxt-example-code--tag'>&lt;DruxtBlockRegion</span>",
+  "  <span class='druxt-example-code--attribute'>name</span>=<span class='druxt-example-code--string'>\"banner_top\"</span>",
+  "  <span class='druxt-example-code--attribute'>theme</span>=<span class='druxt-example-code--string'>\"umami\"</span>",
+  "<span class='druxt-example-code--tag'>/&gt;</span>",
 ].join('\n')
 
 export default {

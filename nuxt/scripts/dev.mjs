@@ -12,7 +12,7 @@ import { realpathSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { spare, start } from '@druxt/example-tools/start'
+import { plan, spare, start } from '@druxt/example-tools/start'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -53,20 +53,27 @@ export const example = {
 
 /**
  * The environment to start with. BASE_URL names a Drupal when DRUXT_BASE_URL
- * does not, and the mock takes the first free port from the one asked for.
+ * does not, and the mock takes the first free port from the one asked for
+ * that is not the site's.
  *
  * @param {Record<string, string | undefined>} [env] - The environment.
- * @param {(from: number) => Promise<number | null>} [find] - Finds a free port.
+ * @param {(from: number, taken: number[]) => Promise<number | null>} [find] -
+ *   Finds a free port, other than those taken.
+ * @param {string[]} [argv] - Nuxt's arguments, which can name the site's port.
  * @returns {Promise<Record<string, string | undefined>>} The environment.
  */
-export const environment = async (env = process.env, find = spare) => {
+export const environment = async (
+  env = process.env,
+  find = spare,
+  argv = []
+) => {
   const drupal = [env.DRUXT_BASE_URL, env.BASE_URL]
     .map((value) => String(value || '').trim())
     .find(Boolean)
   if (drupal) return { ...env, DRUXT_BASE_URL: drupal }
   const asked = Number(env.DRUXT_MOCK_PORT)
   const from = Number.isInteger(asked) && asked > 0 ? asked : MOCK_PORT
-  const port = await find(from)
+  const port = await find(from, [plan(argv, env).port])
   return { ...env, DRUXT_MOCK_PORT: port ? String(port) : undefined }
 }
 
@@ -74,5 +81,7 @@ export const environment = async (env = process.env, find = spare) => {
 const entry = process.argv[1] ? realpathSync(process.argv[1]) : ''
 if (entry === fileURLToPath(import.meta.url)) {
   process.chdir(ROOT)
-  await start(example, process.argv.slice(2), { env: await environment() })
+  const argv = process.argv.slice(2)
+  const env = await environment(process.env, spare, argv)
+  await start(example, argv, { env })
 }

@@ -119,6 +119,11 @@ export default {
     error: '',
   }),
 
+  // The page it is on is kept for Back, and this would stay over the next one.
+  deactivated() {
+    this.$bvModal.hide(this.id)
+  },
+
   methods: {
     onShown() {
       if (!this.items.length) this.load()
