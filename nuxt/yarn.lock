@@ -2321,10 +2321,10 @@
   dependencies:
     ws "8.22.0"
 
-"@druxt/example-tools@1.0.0-dev.20261228052810":
-  version "1.0.0-dev.20261228052810"
-  resolved "https://registry.yarnpkg.com/@druxt/example-tools/-/example-tools-1.0.0-dev.20261228052810.tgz#a2b5a8fd2a45b8604f8dc4f9916f1dbe668988df"
-  integrity sha512-WB4NLX+vQgEFK4att+qh83smMaOTbKIc8XXE9INhxW1MHe6Jl9djzTNNBeUpPWlpMJPWZYeIu+zd8rRvWh/YfA==
+"@druxt/example-tools@1.0.0-dev.20261228082628":
+  version "1.0.0-dev.20261228082628"
+  resolved "https://registry.yarnpkg.com/@druxt/example-tools/-/example-tools-1.0.0-dev.20261228082628.tgz#87894fda08f96966aaec295741d5739295b684aa"
+  integrity sha512-FmaXbthdlSLaZds5ULeNA9b9uMWb+HOzj7S3rTdgJWgIGXcRyU6KRHDXVIpyErp4D4DKZ7CxRznvLRTKbb9Wxw==
 
 "@eslint-community/eslint-utils@^4.2.0", "@eslint-community/eslint-utils@^4.4.0":
   version "4.4.0"
