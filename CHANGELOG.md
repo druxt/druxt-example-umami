@@ -149,6 +149,9 @@ The demo is a site without releases, so changes are grouped by date.
 
 ### Security
 
+- `masterminds/html5` 2.15.1 and `egulias/email-validator` 4.0.7, which close
+  ten security advisories. Drupal 11.5.1 still asks for an older html5, so
+  `composer.json` names the new one until Drupal does.
 - Twig 3.32.1 for its advisories of 21 December 2026: a sandbox bypass
   ([CVE-2026-156287](https://symfony.com/cve-2026-156287), high), a sandbox
   `__toString()` policy bypass
