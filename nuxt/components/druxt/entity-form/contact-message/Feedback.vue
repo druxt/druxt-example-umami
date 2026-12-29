@@ -30,16 +30,17 @@
       </div>
     </b-overlay>
 
-    <AppDruxtNote
+    <DruxtExampleNote
       class="mt-4"
-      file="entity-form/contact-message/Feedback.vue"
-      :kicker="$t('note.howThisWorks')"
+      file="components/druxt/entity-form/contact-message/Feedback.vue"
     >
-      <i18n path="contact.noteBody" tag="span">
-        <template #component><code>DruxtEntityForm</code></template>
-        <template #form><code>contact_message</code></template>
-      </i18n>
-    </AppDruxtNote>
+      <template #body>
+        <i18n path="contact.noteBody" tag="span">
+          <template #component><code>DruxtEntityForm</code></template>
+          <template #form><code>contact_message</code></template>
+        </i18n>
+      </template>
+    </DruxtExampleNote>
   </div>
 </template>
 

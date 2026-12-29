@@ -28,30 +28,6 @@ export default {
     view: 'Ver',
     edit: 'Editar',
   },
-  reset: {
-    title: 'Reiniciar la demo',
-    button: 'Reiniciar la demo',
-    confirm:
-      '¿Devolver cada receta, artículo, imagen y ajuste a la demo original, para todo el mundo?',
-    yes: 'Sí, reiniciar',
-    no: 'Dejarlo',
-    busy: 'Reiniciando…',
-    done: 'Hecho. Drupal vuelve a estar como nuevo, este sitio se reconstruye en un minuto y todo el mundo queda desconectado.',
-    failed: 'El reinicio fue rechazado: {message}',
-  },
-  demoBar: {
-    long: 'Una demo de DruxtJS con el contenido Umami de Drupal, renderizada con Nuxt',
-    mid: 'Una demo de DruxtJS de Umami con Nuxt',
-    short: 'Demo de DruxtJS',
-    source: 'Código',
-    viewSource: 'Ver el código',
-    docs: 'Documentación',
-    discord: 'Discord',
-    devShort: 'Dev',
-    devOverlay: 'Capa de desarrollo',
-    builtWith: 'Hecho con Druxt',
-    entityExplorer: 'Explorador de entidades',
-  },
   drupal: {
     menu: 'Drupal',
     'edit-form': 'Editar en Drupal',
@@ -94,6 +70,8 @@ export default {
   },
   cta: {
     kicker: 'Hecho con DruxtJS',
+    docs: 'Documentación',
+    discord: 'Discord',
     title: 'Toda esta revista es un sitio Drupal y una aplicación Nuxt',
     body: 'Bloques, menús, vistas, migas de pan, formularios de entidad y búsqueda salen directamente de la JSON:API de Drupal. Solo sobrescribes un componente cuando quieres.',
     startKicker: 'Crea el tuyo con un comando',
@@ -200,17 +178,10 @@ export default {
   },
   note: {
     howThisWorks: 'Cómo funciona',
-    howThisPageWorks: 'Cómo funciona esta página',
     sameNode: 'El mismo nodo, otros modos de visualización',
     viewModes:
       'Los modos de visualización de Drupal aquí son componentes. Cambia uno y la página se vuelve a renderizar con la entidad que ya está en el store, sin una segunda petición.',
     openInStorybook: 'Abrir {mode} en Storybook →',
-    jsonapiToggle: 'Ver la petición JSON:API',
-    jsonapiRaw: 'Abrir la respuesta sin procesar →',
-    jsonapiHint:
-      'Todos los campos de esta página vienen de esta única petición.',
-    jsonapiError:
-      'La respuesta no se pudo cargar aquí; abre la respuesta sin procesar.',
     loading: 'Cargando…',
     recipeTitle:
       'Un solo archivo de componente renderiza todas las recetas de este sitio',

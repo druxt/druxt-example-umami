@@ -43,12 +43,11 @@
       {{ $t('term.empty') }}
     </p>
 
-    <AppDruxtNote
+    <DruxtExampleNote
+      :body="$t('note.termBody')"
       class="term-page__note"
-      file="entity/taxonomy-term/tags/Default.vue"
-      :kicker="$t('note.howThisWorks')"
-      >{{ $t('note.termBody') }}</AppDruxtNote
-    >
+      file="components/druxt/entity/taxonomy-term/Default.vue"
+    />
   </div>
 </template>
 

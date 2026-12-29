@@ -90,16 +90,14 @@
           </div>
         </div>
 
-        <AppDruxtNote
+        <DruxtExampleNote
           class="explorer__note"
           title="Every display mode is a component you can override"
+          body="Drupal decides which fields the mode exposes. The component decides how they look. This one draws a recipe's card."
           cta="Entity guide"
+          file="components/druxt/entity/node/recipe/Card.vue"
           href="https://druxtjs.org/modules/entity"
-        >
-          This one is
-          <code>components/druxt/entity/Card.vue</code>. Drupal decides which
-          fields the mode exposes. The component decides how they look.
-        </AppDruxtNote>
+        />
       </div>
     </b-container>
   </div>

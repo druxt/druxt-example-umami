@@ -17,7 +17,7 @@ test.describe('share links', () => {
     demo = data[0].attributes
   })
 
-  test('the demo bar, footer, drawer and call to action link where Drupal says', async ({
+  test('the example bar, footer, drawer and call to action link where Drupal says', async ({
     page,
   }) => {
     await visit(page, '/en')
@@ -26,9 +26,9 @@ test.describe('share links', () => {
         .locator(selector)
         .evaluateAll((links) => links.map((a) => a.getAttribute('href')))
 
-    // The demo bar's source link, the footer's Druxt links and the call to
+    // The example bar's links, the footer's Druxt links and the call to
     // action all carry the config page's addresses.
-    expect(await hrefs('.demo-bar a')).toEqual(
+    expect(await hrefs('.druxt-example-bar a')).toEqual(
       expect.arrayContaining([
         demo.field_site_source.uri,
         demo.field_druxt_docs.uri,

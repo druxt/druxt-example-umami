@@ -28,30 +28,6 @@ export default {
     view: 'View',
     edit: 'Edit',
   },
-  reset: {
-    title: 'Reset the demo',
-    button: 'Reset demo',
-    confirm:
-      'Put every recipe, article, image and setting back to the fresh demo, for everyone?',
-    yes: 'Yes, reset',
-    no: 'Keep it',
-    busy: 'Resetting…',
-    done: 'Reset. Drupal is fresh again, this site rebuilds in a minute, and everyone is signed out.',
-    failed: 'The reset was refused: {message}',
-  },
-  demoBar: {
-    long: 'A DruxtJS demo of Drupal Umami content, rendered by Nuxt',
-    mid: 'A DruxtJS demo of Umami by Nuxt',
-    short: 'DruxtJS demo',
-    source: 'Source',
-    viewSource: 'View source',
-    docs: 'Docs',
-    discord: 'Discord',
-    devShort: 'Dev',
-    devOverlay: 'Dev overlay',
-    builtWith: 'Built with Druxt',
-    entityExplorer: 'Entity Explorer',
-  },
   drupal: {
     menu: 'Drupal',
     'edit-form': 'Edit in Drupal',
@@ -94,6 +70,8 @@ export default {
   },
   cta: {
     kicker: 'Built with DruxtJS',
+    docs: 'Docs',
+    discord: 'Discord',
     title: 'This whole magazine is one Drupal site and one Nuxt app',
     body: "Blocks, menus, views, breadcrumbs, entity forms and search all come straight from Drupal's JSON:API. You override a component only when you want to.",
     startKicker: 'Start your own in one command',
@@ -199,16 +177,10 @@ export default {
   },
   note: {
     howThisWorks: 'How this works',
-    howThisPageWorks: 'How this page works',
     sameNode: 'Same node, other view modes',
     viewModes:
       "Drupal's display modes are components here. Switch one and the page re-renders from the entity already in the store, with no second request.",
     openInStorybook: 'Open {mode} in Storybook →',
-    jsonapiToggle: 'View the JSON:API request',
-    jsonapiRaw: 'Open the raw response →',
-    jsonapiHint: 'Every field on this page came from this one request.',
-    jsonapiError:
-      'The response could not be loaded here; open the raw response instead.',
     loading: 'Loading…',
     recipeTitle: 'One component file renders every recipe on this site',
     recipeCta: 'Read the Entity guide',

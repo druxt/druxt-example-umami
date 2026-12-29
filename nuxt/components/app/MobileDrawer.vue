@@ -54,36 +54,10 @@
              behind it, in place, and the menu with it. -->
         <AppLangSwitch placement="drawer" />
 
-        <!-- The promo layer stays confined to blue. Moving these four links
-             here is what lets the demo bar hold one row on a phone. -->
-        <div class="drawer__druxt">
-          <span class="drawer__druxt-kicker">
-            <AppDruxtLogo class="drawer__druxt-logo" />
-            {{ $t('demoBar.builtWith') }}
-          </span>
-
-          <a
-            v-for="link in links"
-            :key="link.href"
-            class="drawer__druxt-link"
-            :href="link.href"
-            rel="noopener"
-            target="_blank"
-          >
-            {{ link.title }} <span aria-hidden="true">→</span>
-          </a>
-
-          <nuxt-link
-            class="drawer__druxt-link"
-            to="/entity-explorer"
-            @click.native="hide"
-          >
-            {{ $t('demoBar.entityExplorer') }} <span aria-hidden="true">→</span>
-          </nuxt-link>
-
-          <AppAccountLink class="drawer__druxt-link" @click.native="hide" />
-          <!-- The demo bar has no room for this below md; the drawer does. -->
-          <client-only><AppResetDemo class="drawer__reset" /></client-only>
+        <!-- The bar's own menu has the links about Druxt and the reset, so
+             this has the visitor's account alone. -->
+        <div class="drawer__account">
+          <AppAccountLink class="drawer__account-link" @click.native="hide" />
         </div>
       </div>
     </template>
@@ -92,20 +66,12 @@
 
 <script>
 import { BIconX } from 'bootstrap-vue'
-import { demoMixin } from '~/utils/demo'
 import { languageSwitch } from '~/utils/lang'
 
 export default {
   components: { BIconX },
 
-  mixins: [demoMixin],
-
   data: () => ({ focusSearch: false }),
-
-  computed: {
-    /** The Druxt links, from Drupal's config page. */
-    links: ({ demo }) => [demo.source, demo.docs, demo.discord],
-  },
 
   watch: {
     /**
@@ -137,12 +103,14 @@ export default {
 
     /**
      * Hold the page still behind the open drawer, so a swipe scrolls the
-     * drawer, and put the reader back where they were when it closes.
+     * drawer, and put the reader back where they were when it closes. The
+     * class keeps the example bar at the top of the window meanwhile.
      */
     lockPage(locked) {
       const body = document.body
       if (locked) {
         this.scrollY = window.scrollY
+        body.classList.add('is-held')
         Object.assign(body.style, {
           position: 'fixed',
           top: `-${this.scrollY}px`,
@@ -153,6 +121,7 @@ export default {
       if (body.style.position !== 'fixed') {
         return
       }
+      body.classList.remove('is-held')
       Object.assign(body.style, { position: '', top: '', width: '' })
       window.scrollTo(0, this.scrollY || 0)
     },

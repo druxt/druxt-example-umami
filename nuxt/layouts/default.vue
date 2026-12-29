@@ -2,14 +2,15 @@
   <DruxtSite theme="umami">
     <template #default="{ props, regions }">
       <div>
-        <AppDemoBar />
-        <client-only>
-          <AppDebugPanel /><AppDruxtInspector /><AppBabelfish />
-        </client-only>
+        <AppExampleBar />
+        <client-only> <AppDebugPanel /><AppBabelfish /> </client-only>
 
         <!-- The wrapper is what sticks: a sticky element can only stay
              within its parent's box, and this parent is the page. -->
-        <div v-if="regions.includes('header')" class="masthead-sticky">
+        <div
+          v-if="regions.includes('header')"
+          class="masthead-sticky sticky-top"
+        >
           <!-- toggleable: false — the phone menu is a drawer now, so the
                navbar no longer owns a collapse. -->
           <DruxtBlockRegion
@@ -17,7 +18,7 @@
             :wrapper="{
               class: ['masthead-wrapper'],
               component: 'b-navbar',
-              propsData: { sticky: true, toggleable: false },
+              propsData: { toggleable: false },
             }"
           />
         </div>
@@ -28,17 +29,24 @@
         />
 
         <!-- The one note in the editorial flow, and the front page is where
-             it earns its place: the bands above are Drupal's block layout. -->
-        <div v-if="isFront" class="band band--paper d-none d-md-block">
+             it earns its place: the bands above are Drupal's block layout.
+             With the example tools off there is no note, nor a band. -->
+        <div
+          v-if="isFront && $druxtExample.enabled"
+          class="band band--paper band--note d-none d-md-block"
+        >
           <b-container>
-            <AppDruxtNote
-              :code="blocksSnippet"
-              :cta="$t('note.blocksCta')"
-              href="https://druxtjs.org/modules/blocks"
-              :kicker="$t('note.howThisPageWorks')"
+            <DruxtExampleNote
               :title="$t('note.blocksTitle')"
-              >{{ $t('note.blocksBody') }}</AppDruxtNote
+              :body="$t('note.blocksBody')"
+              :cta="$t('note.blocksCta')"
+              file="layouts/default.vue"
+              href="https://druxtjs.org/modules/blocks"
             >
+              <template #sample
+                ><AppCodeSample :code="blocksSnippet"
+              /></template>
+            </DruxtExampleNote>
           </b-container>
         </div>
 
@@ -132,10 +140,10 @@ import { isFront } from '~/utils/front'
 import { langcodeOf } from '~/utils/lang'
 
 const SNIPPET = [
-  "<span class='t'>&lt;DruxtBlockRegion</span>",
-  "  <span class='a'>name</span>=<span class='v'>\"banner_top\"</span>",
-  "  <span class='a'>theme</span>=<span class='v'>\"umami\"</span>",
-  "<span class='t'>/&gt;</span>",
+  "<span class='druxt-example-code--tag'>&lt;DruxtBlockRegion</span>",
+  "  <span class='druxt-example-code--attribute'>name</span>=<span class='druxt-example-code--string'>\"banner_top\"</span>",
+  "  <span class='druxt-example-code--attribute'>theme</span>=<span class='druxt-example-code--string'>\"umami\"</span>",
+  "<span class='druxt-example-code--tag'>/&gt;</span>",
 ].join('\n')
 
 export default {

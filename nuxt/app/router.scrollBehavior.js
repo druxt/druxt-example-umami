@@ -1,5 +1,6 @@
-// Nuxt 2.15's own scrolling between pages, with one change: a language switch
-// keeps the reader where they were, as the same page in another language.
+// Nuxt 2.15's own scrolling between pages, with two changes. A language
+// switch keeps the reader where they were, as the same page in another
+// language. An anchor lands below the sticky bar and masthead.
 // Nuxt copies this file into its build in place of its own, beside the
 // `./utils` it imports.
 import { getMatchedComponents, setScrollRestoration } from './utils'
@@ -52,12 +53,13 @@ export default function (to, from, savedPosition) {
           const el = document.querySelector(hash)
           if (el) {
             position = { selector: hash }
-            const y = Number(
-              (getComputedStyle(el)['scroll-margin-top'] || '').replace(
-                'px',
-                ''
-              )
+            const { scrollMarginTop } = getComputedStyle(el)
+            const { scrollPaddingTop } = getComputedStyle(
+              document.documentElement
             )
+            const y =
+              (parseFloat(scrollMarginTop) || 0) +
+              (parseFloat(scrollPaddingTop) || 0)
             if (y) position.offset = { y }
           }
         } catch (e) {

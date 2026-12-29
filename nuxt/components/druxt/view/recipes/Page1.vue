@@ -74,13 +74,14 @@
       {{ $t('listing.nothingMatches') }}
     </p>
 
-    <AppDruxtNote
-      class="mt-4"
+    <DruxtExampleNote
       :title="$t('note.recipesTitle')"
+      :body="$t('note.recipesBody')"
+      class="mt-4"
       :cta="$t('note.recipesCta')"
+      file="components/druxt/view/recipes/Page1.vue"
       href="https://druxtjs.org/modules/views"
-      >{{ $t('note.recipesBody') }}</AppDruxtNote
-    >
+    />
   </div>
 </template>
 

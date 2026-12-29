@@ -6,11 +6,13 @@
 
     <AppSignInForm :destination="redirect" />
 
-    <AppDruxtNote file="pages/login.vue" :kicker="$t('note.howThisWorks')">
-      <i18n path="login.noteBody" tag="span">
-        <template #module><code>druxt-auth</code></template>
-      </i18n>
-    </AppDruxtNote>
+    <DruxtExampleNote file="pages/login.vue">
+      <template #body>
+        <i18n path="login.noteBody" tag="span">
+          <template #module><code>druxt-auth</code></template>
+        </i18n>
+      </template>
+    </DruxtExampleNote>
   </div>
 </template>
 

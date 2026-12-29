@@ -40,14 +40,16 @@
       </aside>
     </b-overlay>
 
-    <AppDruxtNote
+    <DruxtExampleNote
       v-if="creating"
-      file="entity-form/node/article/Default.vue"
-      kicker="How this works"
+      file="components/druxt/entity-form/node/article/Default.vue"
     >
-      The article is saved unpublished, then previewed through
-      <code>node/preview</code> in the same view modes the site already renders.
-    </AppDruxtNote>
+      <template #body>
+        The article is saved unpublished, then previewed through
+        <code>node/preview</code> in the same view modes the site already
+        renders.
+      </template>
+    </DruxtExampleNote>
   </b-form>
 </template>
 

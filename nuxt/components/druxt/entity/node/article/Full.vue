@@ -72,14 +72,16 @@
           </DruxtView>
         </div>
 
-        <AppDruxtNote
-          class="mt-4"
+        <DruxtExampleNote
           :title="$t('note.articleTitle')"
+          :body="$t('note.articleBody')"
+          class="mt-4"
           :cta="$t('note.articleCta')"
+          file="components/druxt/entity/node/article/Full.vue"
           href="https://druxtjs.org/modules/views"
-          :code="code"
-          >{{ $t('note.articleBody') }}</AppDruxtNote
         >
+          <template #sample><AppCodeSample :code="code" /></template>
+        </DruxtExampleNote>
       </div>
     </div>
   </article>
@@ -123,10 +125,10 @@ export default {
 
     code: () =>
       [
-        '<span class="t">&lt;DruxtView</span>',
-        '  <span class="a">view-id</span>=<span class="v">"articles_aside"</span>',
-        '  <span class="a">:arguments</span>=<span class="v">"[nid]"</span>',
-        '<span class="t">/&gt;</span>',
+        '<span class="druxt-example-code--tag">&lt;DruxtView</span>',
+        '  <span class="druxt-example-code--attribute">view-id</span>=<span class="druxt-example-code--string">"articles_aside"</span>',
+        '  <span class="druxt-example-code--attribute">:arguments</span>=<span class="druxt-example-code--string">"[nid]"</span>',
+        '<span class="druxt-example-code--tag">/&gt;</span>',
       ].join('\n'),
   },
 

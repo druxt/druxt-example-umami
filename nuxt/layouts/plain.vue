@@ -1,17 +1,20 @@
 <template>
   <div>
-    <AppDemoBar />
+    <AppExampleBar />
 
     <!-- Same masthead as the default layout, so the explorer does not read as
          a different site. -->
-    <DruxtBlockRegion
-      name="header"
-      theme="umami"
-      :wrapper="{
-        component: 'b-navbar',
-        propsData: { sticky: true, toggleable: 'lg' },
-      }"
-    />
+    <div class="masthead-sticky sticky-top">
+      <DruxtBlockRegion
+        name="header"
+        theme="umami"
+        :wrapper="{
+          class: ['masthead-wrapper'],
+          component: 'b-navbar',
+          propsData: { toggleable: false },
+        }"
+      />
+    </div>
 
     <slot v-if="$slots.default" />
     <Nuxt v-else />
@@ -43,7 +46,7 @@
 <script>
 /**
  * Chrome-light layout for the playground pages (currently the Entity
- * Explorer). It keeps the demo bar, masthead, CTA and site footer, and drops
+ * Explorer). It keeps the example bar, masthead, CTA and site footer, and drops
  * the banner, breadcrumb, content and footer regions: the page owns its own
  * full-width header instead.
  *

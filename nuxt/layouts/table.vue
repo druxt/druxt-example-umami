@@ -2,8 +2,8 @@
   <!-- An Umami Go table: the page draws a game bar where the masthead was,
        so the hand gets the screen. -->
   <div class="go-table-layout">
-    <AppDemoBar />
-    <client-only><AppDebugPanel /><AppDruxtInspector /></client-only>
+    <AppExampleBar />
+    <client-only><AppDebugPanel /></client-only>
     <main>
       <Nuxt />
     </main>

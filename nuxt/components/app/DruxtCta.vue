@@ -11,13 +11,13 @@
               >GitHub</a
             >
             <a :href="demo.discord.href" rel="noopener" target="_blank">{{
-              $t('demoBar.discord')
+              $t('cta.discord')
             }}</a>
             <a :href="storybookOrigin" rel="noopener" target="_blank"
               >Storybook</a
             >
             <a :href="demo.docs.href" rel="noopener" target="_blank">{{
-              $t('demoBar.docs')
+              $t('cta.docs')
             }}</a>
           </div>
         </b-col>
