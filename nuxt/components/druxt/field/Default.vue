@@ -8,7 +8,7 @@
     <!-- Image fields. -->
     <template v-if="isSchemaView && isTypeImage">
       <DruxtEntity
-        v-for="{ type, id } of relationships"
+        v-for="{ type, id, meta } of relationships"
         :key="id"
         v-bind="{ type, uuid: id }"
       >
@@ -16,16 +16,12 @@
              before JavaScript runs, and the browser decides when to fetch. -->
         <template #default="{ entity }">
           <img
-            alt=""
+            :alt="(meta || {}).alt || ''"
             class="card-img"
+            :height="(meta || {}).height"
             loading="lazy"
-            :src="
-              $config.baseUrl +
-              entity.attributes.uri.value.replace(
-                'public://',
-                '/sites/default/files/'
-              )
-            "
+            :src="$config.baseUrl + entity.attributes.uri.url"
+            :width="(meta || {}).width"
           />
         </template>
       </DruxtEntity>

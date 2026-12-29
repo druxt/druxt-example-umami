@@ -320,6 +320,7 @@ body {
 .card-img,
 .card-img-top {
   border-radius: 0;
+  height: auto;
 }
 
 .badge {
@@ -2106,6 +2107,12 @@ $carousel-foot: 3.5rem; // from the slide's foot to its button
     gap: 0.5rem;
   }
 
+  // The disclaimer block's text is a column of the grid and its copyright the
+  // line under them all, so the elements around the two give up their boxes.
+  &__grid div:has(.site-footer__base) {
+    display: contents;
+  }
+
   &__wordmark {
     color: $paper;
     font-family: $serif;
@@ -2148,6 +2155,7 @@ $carousel-foot: 3.5rem; // from the slide's foot to its button
     grid-column: 1 / -1;
     justify-content: space-between;
     margin-top: 1rem;
+    order: 1;
     padding-top: 0.875rem;
 
     a {

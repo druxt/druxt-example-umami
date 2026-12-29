@@ -37,7 +37,7 @@ export async function translatedPaths({ $druxt, $route, $store }) {
           type,
           uuid,
           { [`fields[${type}]`]: 'path' },
-          `/${code}`
+          code
         )
         const alias = (((data || {}).attributes || {}).path || {}).alias
         if (alias) paths[code] = `/${code}${alias}`

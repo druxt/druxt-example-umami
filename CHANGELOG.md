@@ -157,6 +157,14 @@ The demo is a site without releases, so changes are grouped by date.
 - Switching language fetches views and blocks again in the new language,
   even while the first fetch is still running.
 - A Spanish front page is the home page, with its banner and in Spanish.
+- A tag typed into the edit form, or a photograph uploaded there, is on the
+  form once Drupal has made it. The form lost both before, though Drupal had
+  saved them.
+- The Spanish edit form shows and saves a photograph's Spanish alt text, not
+  the English one, and the page has the new text at once.
+- Photographs have the alt text Drupal holds for them, in the page's language,
+  and their width and height.
+- The small print in the Spanish footer is in Spanish.
 
 ### Security
 

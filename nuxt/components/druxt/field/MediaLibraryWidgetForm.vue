@@ -128,9 +128,9 @@ export default {
     filename: ({ file, media }) =>
       ((file || {}).attributes || {}).filename ||
       ((media || {}).attributes || {}).name,
-    src: ({ file }) => {
+    src({ file }) {
       const uri = ((file || {}).attributes || {}).uri || {}
-      return uri.url ? `${uri.url}` : ''
+      return uri.url ? this.$config.baseUrl + uri.url : ''
     },
   },
 
@@ -148,20 +148,15 @@ export default {
       this.media = null
       this.file = null
       if (!this.ref) return
-      const r = await this.$store
-        .dispatch('druxt/getResource', {
-          type: this.ref.type,
-          id: this.ref.id,
-          query: {
-            include: 'field_media_image',
-            [`fields[${this.ref.type}]`]: 'name,field_media_image',
-            'fields[file--file]': 'filename,uri',
-          },
-        })
-        .catch(() => null)
-      this.media = (r || {}).data || null
-      this.file =
-        ((r || {}).included || []).find((o) => o.type === 'file--file') || null
+      const get = ({ type, id }) =>
+        this.$store
+          .dispatch('druxt/getResource', { type, id, prefix: this.lang })
+          .then(
+            (resource) => (resource || {}).data || null,
+            () => null
+          )
+      this.media = await get(this.ref)
+      if (this.fileRef) this.file = await get(this.fileRef)
     },
 
     choose() {
@@ -196,21 +191,27 @@ export default {
           }
         )
         const fileResource = uploaded.data.data
-        const created = await this.$druxt.createResource({
-          type,
-          attributes: { name: file.name },
-          relationships: {
-            field_media_image: {
-              data: {
-                type: 'file--file',
-                id: fileResource.id,
-                meta: { alt: this.alt || file.name.replace(/\.\w+$/, '') },
+        const { data } = await this.$druxt.createResource(
+          {
+            type,
+            attributes: { name: file.name },
+            relationships: {
+              field_media_image: {
+                data: {
+                  type: 'file--file',
+                  id: fileResource.id,
+                  meta: { alt: this.alt || file.name.replace(/\.\w+$/, '') },
+                },
               },
             },
           },
+          this.lang
+        )
+        await this.$store.dispatch('druxt/storeResource', {
+          resource: data,
+          prefix: this.lang,
         })
-        const media = (created || {}).data || created
-        this.$emit('input', relationship([{ type, id: media.id }], false))
+        this.$emit('input', relationship([{ type, id: data.data.id }], false))
         this.$nextTick(this.load)
       } catch (e) {
         this.uploadError = `The photograph could not be uploaded. ${
@@ -238,30 +239,28 @@ export default {
       this.altError = ''
       if (!this.media) return
       try {
-        await this.$druxt.updateResource({
-          type: this.media.type,
-          id: this.media.id,
-          relationships: {
-            field_media_image: {
-              data: {
-                ...this.fileRef,
-                meta: { ...(this.fileRef.meta || {}), alt },
+        // The translation the form shows, which is the English one where the
+        // media has no other: Drupal refuses a save to one it does not have.
+        const { data } = await this.$druxt.updateResource(
+          {
+            type: this.media.type,
+            id: this.media.id,
+            relationships: {
+              field_media_image: {
+                data: {
+                  ...this.fileRef,
+                  meta: { ...(this.fileRef.meta || {}), alt },
+                },
               },
             },
           },
+          this.media.attributes.langcode
+        )
+        await this.$store.dispatch('druxt/storeResource', {
+          resource: data,
+          prefix: this.lang,
         })
-        this.media = {
-          ...this.media,
-          relationships: {
-            ...this.media.relationships,
-            field_media_image: {
-              data: {
-                ...this.fileRef,
-                meta: { ...(this.fileRef.meta || {}), alt },
-              },
-            },
-          },
-        }
+        this.media = data.data
       } catch (e) {
         this.altError =
           'The alt text could not be saved. Sign in with an account that may edit media.'

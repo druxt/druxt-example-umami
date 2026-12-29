@@ -54,7 +54,7 @@ export default {
         this.$store
           .dispatch('druxt/getCollection', {
             type,
-            prefix: this.prefix,
+            prefix: this.lang,
             query: { [`fields[${type}]`]: 'name', sort: 'name' },
           })
           .catch(() => null)
@@ -65,8 +65,8 @@ export default {
 
   computed: {
     /** What the fetch asks for: the terms of each target, in the language. */
-    wanted: ({ relationship, prefix, schema }) =>
-      [relationship, prefix, ...referenceTypes(schema)].join('|'),
+    wanted: ({ lang, relationship, schema }) =>
+      [relationship, lang, ...referenceTypes(schema)].join('|'),
 
     options: ({ entities, schema }) =>
       entities.length ? entityOptions(entities) : allowedOptions(schema),

@@ -85,7 +85,11 @@ export default {
       const [ref] = this.items
       if (!ref) return
       const r = await this.$store
-        .dispatch('druxt/getResource', { type: ref.type, id: ref.id })
+        .dispatch('druxt/getResource', {
+          type: ref.type,
+          id: ref.id,
+          prefix: this.lang,
+        })
         .catch(() => null)
       this.name = r && r.data ? labelOf(r.data) : ''
     },

@@ -1,11 +1,7 @@
 <template>
   <div class="site-footer__grid">
-    <div class="site-footer__col">
-      <span class="site-footer__wordmark">Umami</span>
-      <span class="site-footer__kicker site-footer__kicker--brand">Umami</span>
-      <!-- The disclaimer block. -->
-      <slot name="umami_disclaimer" />
-    </div>
+    <!-- The disclaimer block: the brand column, and the base line. -->
+    <slot name="umami_disclaimer" />
 
     <!-- Each column is a Babelfish section: the menu as Drupal holds it in
          the other language, the demo links in the site's own strings. -->
@@ -62,15 +58,10 @@
         {{ link.title }}
       </a>
     </AppBabel>
-
-    <!-- The disclaimer block's copyright, on its own line under the columns. -->
-    <!-- eslint-disable-next-line vue/no-v-html -->
-    <div v-if="copyright" class="site-footer__base" v-html="copyright" />
   </div>
 </template>
 
 <script>
-import { mapActions } from 'vuex'
 import { demoMixin } from '~/utils/demo'
 import { storybookMixin } from '~/utils/storybook'
 /**
@@ -83,49 +74,6 @@ import { storybookMixin } from '~/utils/storybook'
 export default {
   mixins: [demoMixin, storybookMixin],
 
-  props: {
-    /** The region's block resources, from DruxtBlockRegion. */
-    blocks: {
-      type: Array,
-      default: () => [],
-    },
-  },
-
-  data: () => ({
-    copyright: null,
-  }),
-
-  async fetch() {
-    const block = this.blocks.find(
-      (o) => (o.attributes || {}).drupal_internal__id === 'umami_disclaimer'
-    )
-    if (!block) {
-      return
-    }
-    // The region asks only for ids and weights, so the block's settings,
-    // which name its content, are fetched here.
-    const placed = await this.getResource({
-      type: block.type,
-      id: block.id,
-      query: { fields: { [block.type]: 'settings' } },
-    })
-    const id =
-      ((((placed || {}).data || {}).attributes || {}).settings || {}).id || ''
-    const uuid = id.split(':')[1]
-    if (!uuid) {
-      return
-    }
-    const type = 'block_content--disclaimer_block'
-    const resource = await this.getResource({
-      type,
-      id: uuid,
-      query: { fields: { [type]: 'field_copyright' } },
-    })
-    const field = (((resource || {}).data || {}).attributes || {})
-      .field_copyright
-    this.copyright = (field || {}).processed || null
-  },
-
   computed: {
     /** The Druxt links from Drupal's config page, with this environment's own Storybook. */
     links: ({ demo, storybookOrigin }) => [
@@ -134,12 +82,6 @@ export default {
       demo.discord,
       { title: 'Storybook', href: storybookOrigin },
     ],
-  },
-
-  methods: {
-    ...mapActions({
-      getResource: 'druxt/getResource',
-    }),
   },
 }
 </script>

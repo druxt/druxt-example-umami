@@ -106,7 +106,7 @@ export default {
         const resource = await this.$store.dispatch('druxt/getResource', {
           type,
           id,
-          prefix: this.prefix,
+          prefix: this.lang,
         })
         return ((resource || {}).data || {}).attributes || {}
       })
@@ -150,7 +150,7 @@ export default {
       const resource = await this.$store.dispatch('druxt/getResource', {
         type,
         id: uuid,
-        prefix: this.prefix,
+        prefix: this.lang,
         query: new DrupalJsonApiParams()
           .addInclude(['field_recipe_category'])
           .addFields(type, ['field_recipe_category'])
