@@ -1,15 +1,13 @@
 <template>
-  <div v-if="!$fetchState.pending" class="banner">
-    <img
-      v-if="img"
-      ref="media"
+  <div class="banner">
+    <div
       class="banner__media"
       :class="{ 'banner__media--held': held }"
       :style="held ? { width: `${held}px` } : null"
-      :src="img"
-      alt=""
-      @load="hold"
-    />
+      @load.capture="hold"
+    >
+      <slot name="field_media_image" />
+    </div>
     <div class="banner__scrim" />
 
     <b-container>
@@ -24,7 +22,7 @@
 
         <div class="d-flex align-items-center flex-wrap" style="gap: 1.25rem">
           <b-button
-            :to="fields.field_content_link.data.uri.replace('internal:', '')"
+            v-bind="linkProps(fields.field_content_link.data)"
             variant="primary"
           >
             {{ fields.field_content_link.data.title }}
@@ -37,13 +35,12 @@
 </template>
 
 <script>
-import { DrupalJsonApiParams } from 'drupal-jsonapi-params'
 import { DruxtEntityMixin } from 'druxt-entity'
-import { mapActions } from 'vuex'
 import { babelEntity } from '~/mixins/babel'
+import { linkMixin } from '~/utils/link'
 
 export default {
-  mixins: [DruxtEntityMixin, babelEntity],
+  mixins: [DruxtEntityMixin, babelEntity, linkMixin],
 
   props: {
     /** Editorial eyebrow above the banner title; the locale's when unset. */
@@ -56,31 +53,11 @@ export default {
   data: () => ({
     // The image's own width while it is narrower than the banner, else 0.
     held: 0,
-    img: false,
   }),
-
-  async fetch() {
-    if (!this.model.relationships.field_media_image) {
-      return
-    }
-
-    const resource = await this.getResource({
-      ...this.model.relationships.field_media_image.data,
-      query: new DrupalJsonApiParams()
-        .addInclude(['field_media_image'])
-        .addFields('media--image', [])
-        .addFields('file--file', ['uri']),
-    })
-
-    this.img =
-      this.$config.baseUrl +
-      (resource.included.find((o) => o.type === 'file--file') || {}).attributes
-        .uri.url
-  },
 
   // A generated page's image can finish loading before hydration.
   mounted() {
-    if (this.$refs.media && this.$refs.media.complete) this.hold()
+    if ((this.media() || {}).complete) this.hold()
   },
 
   beforeDestroy() {
@@ -88,13 +65,13 @@ export default {
   },
 
   methods: {
-    ...mapActions({
-      getResource: 'druxt/getResource',
-    }),
+    media() {
+      return this.$el.querySelector('.banner__media img')
+    },
 
     // Holds an image narrower than the banner at its own width (theme.scss).
     hold() {
-      const media = this.$refs.media
+      const media = this.media()
       if (!media) return
       const fit = () => {
         this.held =

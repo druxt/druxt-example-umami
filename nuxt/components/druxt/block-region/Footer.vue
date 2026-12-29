@@ -10,3 +10,11 @@
     </b-col>
   </b-row>
 </template>
+
+<script>
+import { DruxtBlocksRegionMixin } from 'druxt-blocks'
+
+export default {
+  mixins: [DruxtBlocksRegionMixin],
+}
+</script>

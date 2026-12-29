@@ -33,7 +33,7 @@
 
       <!-- lg and up: the full editorial row. -->
       <div class="masthead__desktop">
-        <DruxtBlockSystemMenuBlockMain />
+        <slot name="umami_main_menu" />
 
         <div class="masthead__utils">
           <button v-b-toggle.search class="masthead__search" type="button">
@@ -55,9 +55,12 @@
 
 <script>
 import { BIconSearch } from 'bootstrap-vue'
+import { DruxtBlocksRegionMixin } from 'druxt-blocks'
 
 export default {
   components: { BIconSearch },
+
+  mixins: [DruxtBlocksRegionMixin],
 
   methods: {
     /** Open the drawer on its search field. */

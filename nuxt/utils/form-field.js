@@ -3,11 +3,13 @@
  * description and error state the design draws around every control.
  */
 /** Drupal's form display carries no label for a base field. */
-const BASE_LABELS = {
+export const BASE_LABELS = {
   created: 'form.authoredOn',
   langcode: 'form.language',
+  message: 'contact.message',
   path: 'form.urlAlias',
   status: 'form.published',
+  subject: 'contact.subject',
   title: 'form.title',
   uid: 'form.author',
 }

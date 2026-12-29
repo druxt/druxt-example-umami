@@ -1,48 +1,49 @@
 <script>
 import DruxtModule from 'druxt/dist/components/DruxtModule.vue'
-import { DruxtRouterEntityMixin } from 'druxt-router'
 
+/**
+ * A Drupal contact form's page: the form for a new message of its type. The
+ * form's wrapper carries the page's heading, so the contact form's own label
+ * would be a third title under the page title.
+ */
 export default {
   name: 'DruxtContact',
 
   extends: DruxtModule,
 
-  mixins: [DruxtRouterEntityMixin],
-
-  async fetch() {
-    await DruxtRouterEntityMixin.fetch.call(this)
-    await DruxtModule.fetch.call(this)
+  props: {
+    type: { type: String, required: true },
+    uuid: { type: String, required: true },
   },
 
-  computed: {
-    resourceType: ({ entity }) =>
-      [
-        'contact_message',
-        ((entity || {}).attributes || {}).drupal_internal__id,
-      ].join('--'),
-  },
-
-  methods: {
-    getScopedSlots() {
-      // The form component carries the page's heading, so the contact form's
-      // own label would be a third title under the page title.
-      return {
-        default: () => [
-          this.$createElement('DruxtEntityForm', {
-            props: { type: this.resourceType },
-          }),
-        ],
-      }
-    },
-  },
+  data: () => ({ form: null }),
 
   druxt: {
-    componentOptions: ({ entity }) => [
-      [entity.attributes.drupal_internal__id],
-      ['default'],
-    ],
+    componentOptions: () => [['Default']],
 
-    propsData: ({ entity }) => ({ entity }),
+    async fetchData() {
+      const lang = this.lang
+      const { data } = await this.$store.dispatch('druxt/getResource', {
+        type: this.type,
+        id: this.uuid,
+        prefix: lang,
+      })
+      if (this.isFetchCurrent(lang)) this.form = data
+    },
+
+    stored: ({ $store, lang, type, uuid }) => {
+      const form = ($store.state.druxt.resources[type] || {})[uuid]
+      return { key: uuid, held: !!(form || {})[lang] }
+    },
+
+    slots(h) {
+      const id = ((this.form || {}).attributes || {}).drupal_internal__id
+      return {
+        default: () =>
+          id &&
+          h('DruxtEntityForm', { props: { type: `contact_message--${id}` } }),
+      }
+    },
   },
 }
 </script>

@@ -5,7 +5,8 @@
       <span v-if="$scopedSlots['label-above']">
         {{ schema.label.text }}<br />
       </span>
-      <span v-diff="textDiff(schema.id)" v-text="items[0]" /> minutes
+      <span v-diff="textDiff(schema.id)" v-text="items[0]" />
+      {{ $t('recipe.minutes') }}
     </p>
   </component>
 </template>

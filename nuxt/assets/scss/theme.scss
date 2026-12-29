@@ -320,6 +320,7 @@ body {
 .card-img,
 .card-img-top {
   border-radius: 0;
+  height: auto;
 }
 
 .badge {
@@ -476,10 +477,18 @@ body {
   &__media {
     height: 100%;
     left: 0;
-    object-fit: cover;
     position: absolute;
     top: 0;
     width: 100%;
+
+    // Placed by itself, past the field's own elements.
+    img {
+      height: 100%;
+      inset: 0;
+      object-fit: cover;
+      position: absolute;
+      width: 100%;
+    }
   }
 
   // An image narrower than the banner keeps its own width, ends where the
@@ -2106,6 +2115,12 @@ $carousel-foot: 3.5rem; // from the slide's foot to its button
     gap: 0.5rem;
   }
 
+  // The disclaimer block's text is a column of the grid and its copyright the
+  // line under them all, so the elements around the two give up their boxes.
+  &__grid div:has(.site-footer__base) {
+    display: contents;
+  }
+
   &__wordmark {
     color: $paper;
     font-family: $serif;
@@ -2148,6 +2163,7 @@ $carousel-foot: 3.5rem; // from the slide's foot to its button
     grid-column: 1 / -1;
     justify-content: space-between;
     margin-top: 1rem;
+    order: 1;
     padding-top: 0.875rem;
 
     a {
@@ -2187,8 +2203,12 @@ $carousel-foot: 3.5rem; // from the slide's foot to its button
 
   &__cover {
     flex-shrink: 0;
-    height: auto;
     width: 180px;
+
+    img {
+      display: block;
+      width: 100%;
+    }
   }
   &__body {
     display: flex;
@@ -2226,12 +2246,14 @@ $carousel-foot: 3.5rem; // from the slide's foot to its button
     gap: 0;
 
     &__cover {
-      background: $paper;
-      height: 180px;
       margin: 0 -15px;
-      max-width: none;
-      object-fit: contain;
       width: calc(100% + 30px);
+
+      img {
+        background: $paper;
+        height: 180px;
+        object-fit: contain;
+      }
     }
 
     &__body {
@@ -3464,11 +3486,13 @@ $carousel-foot: 3.5rem; // from the slide's foot to its button
     display: block;
     height: 200px;
     overflow: hidden;
+    position: relative;
 
     img {
-      display: block;
       height: 100%;
+      inset: 0;
       object-fit: cover;
+      position: absolute;
       width: 100%;
     }
   }

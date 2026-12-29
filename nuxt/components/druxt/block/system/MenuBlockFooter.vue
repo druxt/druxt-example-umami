@@ -31,15 +31,13 @@
 
 <script>
 import { DruxtBlocksBlockMixin } from 'druxt-blocks'
+import { langMixin } from '~/utils/lang'
 
 export default {
-  mixins: [DruxtBlocksBlockMixin],
+  mixins: [DruxtBlocksBlockMixin, langMixin],
 
   computed: {
-    fallback() {
-      const lang = (this.$route.path.match(/^\/(en|es)(\/|$)/) || [])[1] || 'en'
-      return `/${lang}/contact`
-    },
+    fallback: ({ prefix }) => `${prefix}/contact`,
   },
 
   methods: {

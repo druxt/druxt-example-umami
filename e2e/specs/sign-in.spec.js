@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test')
-const { openSignIn, visit } = require('./helpers')
+const { openSignIn, signIn, visit } = require('./helpers')
+// cspell:ignore Cerrar sesión Iniciar
 
 // Sign in happens where the reader is: the link opens a dialog over the page
 // and the page stays put. /login is the same form for a reader without
@@ -21,6 +22,27 @@ test.describe('sign in', () => {
     await expect(
       page.locator('button', { hasText: 'Sign out' }).first()
     ).toBeAttached()
+  })
+
+  test('signing out stays on the page, and reads it again as a visitor', async ({
+    page,
+  }) => {
+    await signIn(page)
+    await visit(page, '/es/recipes')
+    const signOut = page.locator('button', { hasText: 'Cerrar sesión' })
+    await expect(signOut.first()).toBeAttached()
+    const read = page.waitForRequest(
+      (r) =>
+        r.url().includes('/es/jsonapi/views/recipes') &&
+        !r.headers().authorization,
+    )
+    await signOut.first().dispatchEvent('click')
+    await read
+    await expect(page).toHaveURL(/\/es\/recipes$/)
+    await expect(
+      page.locator('.masthead__account', { hasText: 'Iniciar sesión' }),
+    ).toBeAttached()
+    await expect(page.locator('.recipe-card')).not.toHaveCount(0)
   })
 
   // A Drupal session already open in the browser, as Drupal's own login form

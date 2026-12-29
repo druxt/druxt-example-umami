@@ -261,10 +261,10 @@ export default {
   auth: {
     redirect: {
       callback: '/callback',
-      // Signing in leaves the reader where they are: the dialog stays on the
-      // page, and /login sends them on itself.
+      // Signing in or out leaves the reader where they are: the dialog stays
+      // on the page, and /login sends them on itself.
       home: false,
-      logout: '/',
+      logout: false,
     },
     strategies: {
       // A Drupal session already open in the browser, from Drupal's own
@@ -366,8 +366,6 @@ export default {
 
     // Druxty Entity module settings.
     entity: {
-      // Disable deprecated fields.
-      components: { fields: false },
       // Enable schema filter by default.
       query: { schema: true },
     },
@@ -391,12 +389,6 @@ export default {
       files: { from: '/sites/default/files/', to: '/sites/default/files/' },
     },
 
-    // Druxt Router module settings.
-    router: {
-      // Disable middleware/redirect support.
-      // middleware: false
-    },
-
     // Druxt Views module settings.
     views: {
       // Filter fields based on query bundle information if available.
@@ -405,6 +397,8 @@ export default {
   },
 
   proxy: {
+    // The JSON:API drawer and the error page read Drupal through this origin,
+    // which Druxt's own proxy covers only where API_PROXY turns it on.
     '/en/jsonapi': baseUrl,
     '/es/jsonapi': baseUrl,
     '/core/assets': baseUrl,

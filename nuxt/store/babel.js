@@ -178,7 +178,7 @@ export const actions = {
     const route = await dispatch('druxtRouter/getRoute', path, { root: true })
     const { type, uuid } = (route || {}).props || {}
     if (!(route || {}).entity || !type || !uuid) return
-    const langcode = langcodeOf(path)
+    const langcode = langcodeOf(this.$router.resolve(path).route)
     await Promise.all([
       dispatch(
         'druxt/getResource',
@@ -209,7 +209,7 @@ export const actions = {
     // so only the newest says when the page is ready.
     const run = ++preparing
     const route = this.$router.currentRoute
-    const other = otherLang(langcodeOf(route.path))
+    const other = otherLang(langcodeOf(route))
     if (state.path !== route.path) commit('reset')
     commit('setStatus', { status: 'loading', path: route.path, other })
     // Each answer lands only on the page it was asked for.
@@ -230,7 +230,7 @@ export const actions = {
 
     // Druxt keys the store by langcode, and maps it to the URL prefix.
     const prefix = other
-    const ownPrefix = langcodeOf(route.path)
+    const ownPrefix = langcodeOf(route)
     const tasks = []
     for (const { type, id, mode } of Object.values(wanted)) {
       const key = keyOf(type, id)

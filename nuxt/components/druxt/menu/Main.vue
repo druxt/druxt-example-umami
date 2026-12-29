@@ -3,12 +3,9 @@
 </template>
 
 <script>
+import { DruxtMenuMixin } from 'druxt-menu'
+
 export default {
-  props: {
-    items: {
-      type: Array,
-      required: true,
-    },
-  },
+  mixins: [DruxtMenuMixin],
 }
 </script>

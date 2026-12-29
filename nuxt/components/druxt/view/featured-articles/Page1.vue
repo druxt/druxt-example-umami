@@ -10,7 +10,7 @@
     <!-- The newest article leads at full width; the rest are cards. -->
     <article v-if="lead" class="article-lead">
       <nuxt-link class="article-lead__media" :to="lead.to">
-        <img v-if="lead.img" :src="lead.img" alt="" />
+        <DruxtEntity v-if="lead.media" v-bind="lead.media" />
       </nuxt-link>
       <div class="article-lead__body">
         <span class="article-lead__kicker">{{ $t('listing.latest') }}</span>
@@ -42,34 +42,11 @@
 </template>
 
 <script>
-import { DrupalJsonApiParams } from 'drupal-jsonapi-params'
 import { DruxtViewsViewMixin } from 'druxt-views'
-import { mapActions } from 'vuex'
 import { langMixin } from '~/utils/lang'
 
 export default {
   mixins: [langMixin, DruxtViewsViewMixin],
-
-  data: () => ({
-    img: false,
-  }),
-
-  async fetch() {
-    const media = (((this.results || [])[0] || {}).relationships || {})
-      .field_media_image
-    if (!media || !media.data) {
-      return
-    }
-    const resource = await this.getResource({
-      ...media.data,
-      query: new DrupalJsonApiParams()
-        .addInclude(['field_media_image'])
-        .addFields('media--image', [])
-        .addFields('file--file', ['uri']),
-    })
-    const file = (resource.included || []).find((o) => o.type === 'file--file')
-    this.img = file ? this.$config.baseUrl + file.attributes.uri.url : false
-  },
 
   computed: {
     lead() {
@@ -77,13 +54,14 @@ export default {
       if (!first) {
         return null
       }
+      const media = ((first.relationships || {}).field_media_image || {}).data
       const body = first.attributes.field_body || {}
       const text = (body.summary || body.processed || '')
         .replace(/<[^>]+>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
       return {
-        img: this.img,
+        media: media && { type: media.type, uuid: media.id },
         summary:
           text.length > 160
             ? `${text.slice(0, 157).replace(/\s+\S*$/, '')}…`
@@ -95,12 +73,6 @@ export default {
     },
 
     rest: ({ results }) => (results || []).slice(1),
-  },
-
-  methods: {
-    ...mapActions({
-      getResource: 'druxt/getResource',
-    }),
   },
 
   druxt: {

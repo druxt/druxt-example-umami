@@ -114,7 +114,7 @@ export default {
             .dispatch('druxt/getResource', {
               type: ref.type,
               id: ref.id,
-              prefix: this.prefix,
+              prefix: this.lang,
               query: { [`fields[${ref.type}]`]: 'name' },
             })
             .then(
@@ -185,13 +185,15 @@ export default {
     async create() {
       this.createError = ''
       try {
-        const created = await this.$druxt.createResource({
-          type: this.type,
-          attributes: { name: this.query.trim() },
+        const { data } = await this.$druxt.createResource(
+          { type: this.type, attributes: { name: this.query.trim() } },
+          this.lang
+        )
+        await this.$store.dispatch('druxt/storeResource', {
+          resource: data,
+          prefix: this.lang,
         })
-        const term = (created || {}).data || created
-        if (!term || !term.id) throw new Error('not created')
-        this.add(term)
+        this.add(data.data)
       } catch (e) {
         this.createError = this.$t('form.createFailed', {
           name: this.query.trim(),

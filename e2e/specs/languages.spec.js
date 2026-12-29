@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test')
 const { openEdit, visit } = require('./helpers')
+// cspell:ignore Términos Condiciones Enviar mensaje nombre dirección correo electrónico Asunto
 
 // A Spanish page is Spanish all the way down: Drupal's content, the views
 // (which the JSON:API index does not list, so their URLs once lost the
@@ -19,6 +20,49 @@ test.describe('languages', () => {
     const footer = page.locator('.site-footer')
     await expect(footer).toContainText('Recetas')
     await expect(footer).not.toContainText('Recipes')
+  })
+
+  test('the footer’s small print is in the page’s language', async ({
+    page,
+  }) => {
+    for (const [path, words] of [
+      ['/en/recipes', 'Terms & Conditions'],
+      ['/es/recipes', 'Términos y Condiciones'],
+    ]) {
+      await visit(page, path)
+      await expect(page.locator('.site-footer__base')).toContainText(words)
+    }
+  })
+
+  test('the contact form is in Spanish', async ({ page }) => {
+    await visit(page, '/es/contact')
+    for (const label of [
+      'Tu nombre',
+      'Tu dirección de correo electrónico',
+      'Asunto',
+      'Mensaje',
+    ]) {
+      await expect(page.getByLabel(label, { exact: true })).toBeVisible()
+    }
+    await expect(
+      page.getByRole('button', { name: 'Enviar mensaje' }),
+    ).toBeVisible()
+  })
+
+  test('a photograph is described, in the page’s language', async ({
+    page,
+  }) => {
+    const said = {}
+    for (const [code, path] of [
+      ['en', '/en/recipes/crema-catalana'],
+      ['es', '/es/recipes/crema-catalana'],
+    ]) {
+      await visit(page, path)
+      const photo = page.locator('.recipe-hero img').first()
+      await expect(photo).toHaveAttribute('alt', /\w/)
+      said[code] = await photo.getAttribute('alt')
+    }
+    expect(said.es).not.toBe(said.en)
   })
 
   test('a Spanish card names its category in Spanish', async ({ page }) => {

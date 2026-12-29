@@ -1,5 +1,5 @@
 <template>
   <b-button variant="primary" @click="$parent.$emit('submit')">
-    Send message
+    {{ $t('contact.send') }}
   </b-button>
 </template>

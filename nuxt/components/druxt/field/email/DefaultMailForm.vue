@@ -3,7 +3,7 @@
     :id="schema.id"
     :label-for="`${schema.id}-field`"
     :invalid-feedback="stateFeedback"
-    label="Your email address"
+    :label="$t('contact.mail')"
     :state="state"
   >
     <b-input

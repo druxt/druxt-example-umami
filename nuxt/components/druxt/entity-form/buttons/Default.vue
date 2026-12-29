@@ -1,9 +1,11 @@
 <template>
   <b-button-toolbar>
     <b-button variant="primary" @click="$parent.$emit('submit')">
-      Submit
+      {{ $t('form.submit') }}
     </b-button>
-    <b-button class="ml-2" @click="$parent.$emit('reset')">Reset</b-button>
+    <b-button class="ml-2" @click="$parent.$emit('reset')">{{
+      $t('form.reset')
+    }}</b-button>
   </b-button-toolbar>
 </template>
 
