@@ -62,6 +62,7 @@
 </template>
 
 <script>
+import { DruxtBlocksRegionMixin } from 'druxt-blocks'
 import { demoMixin } from '~/utils/demo'
 import { storybookMixin } from '~/utils/storybook'
 /**
@@ -72,7 +73,7 @@ import { storybookMixin } from '~/utils/storybook'
  */
 
 export default {
-  mixins: [demoMixin, storybookMixin],
+  mixins: [DruxtBlocksRegionMixin, demoMixin, storybookMixin],
 
   computed: {
     /** The Druxt links from Drupal's config page, with this environment's own Storybook. */

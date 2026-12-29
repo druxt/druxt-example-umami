@@ -30,9 +30,10 @@
 </template>
 
 <script>
+import { DruxtViewsViewMixin } from 'druxt-views'
 import { langMixin } from '~/utils/lang'
 
 export default {
-  mixins: [langMixin],
+  mixins: [langMixin, DruxtViewsViewMixin],
 }
 </script>

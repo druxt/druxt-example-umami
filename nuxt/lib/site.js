@@ -100,7 +100,7 @@ const drupalOrigin = (env = process.env) => {
 
 /** The language a path is in, from its prefix; English when there is none. */
 const langcodeOf = (path) =>
-  (String(path || '').match(/^\/(en|es)(\/|$)/) || [])[1] || 'en'
+  LANGCODES.find((code) => `${path}/`.startsWith(`/${code}/`)) || LANGCODES[0]
 
 /**
  * One URL per page: no trailing slash, and a language's home is its prefix.
@@ -109,7 +109,7 @@ const langcodeOf = (path) =>
 const canonicalPath = (path) => {
   const trimmed = String(path || '/').replace(/\/+$/, '') || '/'
   if (trimmed === '/') return '/en'
-  return trimmed.replace(/^\/(en|es)\/node$/, '/$1')
+  return trimmed.replace(/^(\/[^/]+)\/node$/, '$1')
 }
 
 const canonicalUrl = (origin, path) => origin + canonicalPath(path)

@@ -41,8 +41,8 @@ export default {
 
     async signOut() {
       await this.$auth.logout()
-      // The store keeps what the session read; a fresh load forgets it.
-      window.location.assign('/')
+      // The page holds what the session read: read it again as a visitor.
+      await this.$store.dispatch('druxt/clearCache')
     },
   },
 }

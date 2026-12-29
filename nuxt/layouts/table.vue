@@ -15,7 +15,7 @@ import { langcodeOf } from '~/utils/lang'
 
 export default {
   head() {
-    return { htmlAttrs: { lang: langcodeOf(this.$route.path) } }
+    return { htmlAttrs: { lang: langcodeOf(this.$route) } }
   },
 }
 </script>

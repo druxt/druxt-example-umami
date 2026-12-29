@@ -143,13 +143,13 @@ export default {
   }),
 
   async fetch() {
-    this.resource.options = await this.getResources({
-      resource: this.resourceType.selected,
+    this.resource.options = await this.getCollection({
+      type: this.resourceType.selected,
       query: new DrupalJsonApiParams()
         .addFilter('status', '1')
         .addFields(this.resourceType.selected, ['id', 'title']),
-    }).then((resources) =>
-      resources.map((resource) => ({
+    }).then(({ data }) =>
+      data.map((resource) => ({
         value: resource.id,
         text: resource.attributes.title,
       }))
@@ -159,13 +159,13 @@ export default {
     this.resource.selected = (this.resource.options[0] || {}).value
 
     const [entityType, bundle] = this.resourceType.selected.split('--')
-    this.display.options = await this.getResources({
-      resource: 'entity_view_display--entity_view_display',
+    this.display.options = await this.getCollection({
+      type: 'entity_view_display--entity_view_display',
       query: new DrupalJsonApiParams()
         .addFilter('targetEntityType', entityType)
         .addFilter('bundle', bundle)
         .addFields('entity_view_display--entity_view_display', ['mode']),
-    }).then((displays) => displays.map((display) => display.attributes.mode))
+    }).then(({ data }) => data.map((display) => display.attributes.mode))
   },
   head() {
     return seoHead({
@@ -214,7 +214,7 @@ export default {
   },
 
   methods: {
-    ...mapActions({ getResources: 'druxtRouter/getResources' }),
+    ...mapActions({ getCollection: 'druxt/getCollection' }),
   },
 }
 </script>

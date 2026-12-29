@@ -51,8 +51,7 @@
         </div>
 
         <!-- v-if, not v-show: on the front page these should not be in the
-             DOM at all. isHomePath is false at /en/ because the router's home
-             path is /node, so the langcode roots are tested here too. -->
+             DOM at all. -->
         <!-- Drupal has no breadcrumb or title for a route it does not know,
              so on a Nuxt-owned page this band would be an empty stripe. -->
         <!-- A node draws its own head under its photograph; a term draws its
@@ -136,7 +135,6 @@
 </template>
 
 <script>
-import { isFront } from '~/utils/front'
 import { langcodeOf } from '~/utils/lang'
 
 const SNIPPET = [
@@ -151,7 +149,7 @@ export default {
 
   /** The page's language on the html element, whichever page set the head. */
   head() {
-    return { htmlAttrs: { lang: langcodeOf(this.$route.path) } }
+    return { htmlAttrs: { lang: langcodeOf(this.$route) } }
   },
 
   computed: {
@@ -166,7 +164,7 @@ export default {
     },
 
     isFront() {
-      return isFront(this.$store.state.druxtRouter.route, this.$route.path)
+      return !!this.$store.state.druxtRouter.route.isHomePath
     },
   },
 

@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test')
 const { openEdit, visit } = require('./helpers')
-// cspell:ignore Términos Condiciones
+// cspell:ignore Términos Condiciones Enviar mensaje nombre dirección correo electrónico Asunto
 
 // A Spanish page is Spanish all the way down: Drupal's content, the views
 // (which the JSON:API index does not list, so their URLs once lost the
@@ -32,6 +32,21 @@ test.describe('languages', () => {
       await visit(page, path)
       await expect(page.locator('.site-footer__base')).toContainText(words)
     }
+  })
+
+  test('the contact form is in Spanish', async ({ page }) => {
+    await visit(page, '/es/contact')
+    for (const label of [
+      'Tu nombre',
+      'Tu dirección de correo electrónico',
+      'Asunto',
+      'Mensaje',
+    ]) {
+      await expect(page.getByLabel(label, { exact: true })).toBeVisible()
+    }
+    await expect(
+      page.getByRole('button', { name: 'Enviar mensaje' }),
+    ).toBeVisible()
   })
 
   test('a photograph is described, in the page’s language', async ({

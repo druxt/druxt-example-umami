@@ -41,7 +41,7 @@
       <b-button
         v-for="(item, key) of items"
         :key="key"
-        :to="item.uri.replace('internal:', '')"
+        v-bind="linkProps(item)"
       >
         {{ item.title }}
       </b-button>
@@ -120,11 +120,13 @@ import { DruxtFieldMixin } from 'druxt-entity'
 import DruxtEntity from 'druxt-entity/dist/components/DruxtEntity.vue'
 import { babelField } from '~/mixins/babel'
 import { draftDiffable } from '~/utils/draft-diff'
+import { BASE_LABELS } from '~/utils/form-field'
+import { linkMixin } from '~/utils/link'
 
 export default {
   components: { BFormCheckbox, DruxtEntity },
 
-  mixins: [draftDiffable, DruxtFieldMixin, babelField],
+  mixins: [draftDiffable, DruxtFieldMixin, babelField, linkMixin],
 
   data: ({ relationship, schema, value }) => ({
     model:
@@ -168,10 +170,11 @@ export default {
       ({ email_default: 'email', telephone_default: 'tel' }[schema.type] ||
       'text'),
 
-    label: ({ schema }) =>
-      ((string) => string.charAt(0).toUpperCase() + string.slice(1))(
-        schema.label.text || schema.id
-      ),
+    label() {
+      const { id, label } = this.schema
+      if (!label.text && BASE_LABELS[id]) return this.$t(BASE_LABELS[id])
+      return (label.text || id).replace(/^\w/, (c) => c.toUpperCase())
+    },
 
     props: ({ schema, state }) => ({
       placeholder: schema.settings.display.placeholder || undefined,

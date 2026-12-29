@@ -66,9 +66,8 @@ export default {
       const difficulty = this.entity.attributes.field_difficulty || ''
       const time =
         minutes >= 60
-          ? `${Math.floor(minutes / 60)} hr${
-              minutes % 60 ? ` ${minutes % 60}` : ''
-            }`
+          ? this.$t('recipe.hr', { n: Math.floor(minutes / 60) }) +
+            (minutes % 60 ? ` ${minutes % 60}` : '')
           : minutes && this.$t('recipe.min', { n: minutes })
       return [time, difficulty && this.$t(`listing.${difficulty}`)]
         .filter(Boolean)

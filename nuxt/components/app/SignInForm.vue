@@ -79,12 +79,9 @@ export default {
           data: { username: this.username.trim(), password: this.password },
         })
         this.$store.commit('ui/setSignIn', false)
-        if (this.destination) {
-          this.$router.push(this.destination)
-        } else if (this.$nuxt && this.$nuxt.refresh) {
-          // The page was read as a visitor: read it again as this account.
-          this.$nuxt.refresh()
-        }
+        // The page was read as a visitor: read it again as this account.
+        await this.$store.dispatch('druxt/clearCache')
+        if (this.destination) this.$router.push(this.destination)
       } catch (e) {
         const detail = (((e || {}).response || {}).data || {}).message
         this.error = detail || this.$t('login.failed')

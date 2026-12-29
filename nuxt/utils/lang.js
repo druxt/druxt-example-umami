@@ -1,15 +1,13 @@
-/** The languages this site serves, as Drupal prefixes them. */
-export const LANGCODES = ['en', 'es']
+import { LANGCODES } from '~/lib/site'
 
-/** The language a path is in, from its prefix; English when there is none. */
-export const langcodeOf = (path) =>
-  (String(path || '').match(/^\/(en|es)(\/|$)/) || [])[1] || 'en'
+export { LANGCODES }
 
-/** The same path in another language: the prefix swapped or added. */
-export const localize = (path, langcode) => {
-  const bare = String(path || '/').replace(/^\/(en|es)(?=\/|$)/, '')
-  return `/${langcode}${bare === '/' ? '' : bare}`
-}
+/**
+ * A route's language: Druxt's router names it. A page of the app's own has
+ * none, and is in the site's first language.
+ */
+export const langcodeOf = (route) =>
+  ((route || {}).meta || {}).langcode || LANGCODES[0]
 
 /**
  * Where each language's version of the current page is. An entity keeps
@@ -18,33 +16,37 @@ export const localize = (path, langcode) => {
  * keeps its path under the other prefix, and a page of the app's own, with
  * no language, leads to that language's home.
  */
-export const switchPath = (path, code) =>
-  /^\/(en|es)(\/|$)/.test(path) ? localize(path, code) : `/${code}`
+export const switchPath = ($druxt, { meta, path }, code) => {
+  const prefix = (langcode) => `/${$druxt.urlPrefix(langcode)}`
+  const { langcode } = meta || {}
+  return prefix(code) + (langcode ? path.slice(prefix(langcode).length) : '')
+}
 
 export async function translatedPaths({ $druxt, $route, $store }) {
-  const path = ($route || {}).path || '/'
   const paths = {}
   for (const code of LANGCODES) {
-    paths[code] = switchPath(path, code)
+    paths[code] = switchPath($druxt, $route, code)
   }
   const route = ((($store || {}).state || {}).druxtRouter || {}).route || {}
   const { type, uuid } = route.props || {}
-  if (!route.entity || !type || !uuid || !$druxt) return paths
+  if (!route.entity || !type || !uuid) return paths
   await Promise.all(
-    LANGCODES.filter((code) => code !== langcodeOf(path)).map(async (code) => {
-      try {
-        const { data } = await $druxt.getResource(
-          type,
-          uuid,
-          { [`fields[${type}]`]: 'path' },
-          code
-        )
-        const alias = (((data || {}).attributes || {}).path || {}).alias
-        if (alias) paths[code] = `/${code}${alias}`
-      } catch (e) {
-        // No translation to ask: the prefix swap stands.
+    LANGCODES.filter((code) => code !== langcodeOf($route)).map(
+      async (code) => {
+        try {
+          const { data } = await $druxt.getResource(
+            type,
+            uuid,
+            { [`fields[${type}]`]: 'path' },
+            code
+          )
+          const alias = (((data || {}).attributes || {}).path || {}).alias
+          if (alias) paths[code] = `/${$druxt.urlPrefix(code)}${alias}`
+        } catch (e) {
+          // No translation to ask: the prefix swap stands.
+        }
       }
-    })
+    )
   )
   return paths
 }
@@ -91,7 +93,7 @@ export const langSwitchMixin = {
   },
 
   computed: {
-    current: ({ $route }) => langcodeOf(($route || {}).path),
+    current: ({ $route }) => langcodeOf($route),
   },
 
   watch: {
@@ -106,7 +108,8 @@ export const langSwitchMixin = {
      * editor switching language keeps the form open.
      */
     path(code) {
-      const path = this.langPaths[code] || switchPath(this.$route.path, code)
+      const path =
+        this.langPaths[code] || switchPath(this.$druxt, this.$route, code)
       return path + (this.$route.hash || '')
     },
   },
@@ -118,8 +121,8 @@ export const langSwitchMixin = {
  */
 export const langMixin = {
   computed: {
-    lang: ({ $route }) => langcodeOf(($route || {}).path),
-    prefix: ({ lang }) => `/${lang}`,
+    lang: ({ $route }) => langcodeOf($route),
+    prefix: ({ $druxt, lang }) => `/${$druxt.urlPrefix(lang)}`,
   },
 
   methods: {

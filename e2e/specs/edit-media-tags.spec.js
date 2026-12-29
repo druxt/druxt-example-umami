@@ -107,7 +107,10 @@ test.describe('what the edit form saves on its own', () => {
       const { data } = request.postDataJSON()
       patches.push(new URL(request.url()).pathname)
       return answer(route, 200, {
-        data: { ...data, attributes: { langcode: 'es', name: 'casserole.png' } },
+        data: {
+          ...data,
+          attributes: { langcode: 'es', name: 'casserole.png' },
+        },
       })
     })
     await openEdit(page, RECIPE)

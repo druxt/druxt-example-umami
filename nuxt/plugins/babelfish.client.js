@@ -92,7 +92,7 @@ export default ({ app, store }) => {
       if (node.nodeType === 1) runs.push([])
       else if (node.nodeType === 3) runs[runs.length - 1].push(node)
     }
-    const from = langcodeOf(app.router.currentRoute.path)
+    const from = langcodeOf(app.router.currentRoute)
     const answer = templates(
       from,
       babel().other
@@ -121,7 +121,7 @@ export default ({ app, store }) => {
 
   /** What a piece of text is in the other language, or null. */
   const translator = () => {
-    const from = langcodeOf(app.router.currentRoute.path)
+    const from = langcodeOf(app.router.currentRoute)
     const site = strings(from, babel().other)
     const drupal = entityTexts()
     return (text) => {

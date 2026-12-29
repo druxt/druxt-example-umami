@@ -221,7 +221,7 @@ export default {
     },
 
     /** The page's language picks the index: a Spanish page finds Spanish content. */
-    language: ({ $route }) => langcodeOf(($route || {}).path),
+    language: ({ $route }) => langcodeOf($route),
   },
 
   watch: {

@@ -112,6 +112,16 @@ The demo is a site without releases, so changes are grouped by date.
   the first paint.
 - A path with no page answers 404, with the site's not-found page, so a dead
   link or stale redirect shows up as one.
+- The site is closer to standard Druxt. Drupal's block layout decides what is
+  at the top of a page, the banners and the footer promotion draw their
+  photographs from Druxt's fields, links in fields go through Druxt's own
+  resolver, and a page's language comes from its route.
+- Signing in or out leaves the reader on the page, which reads its content
+  again as that account.
+- The contact form's buttons and labels, the edit form's messages and a card's
+  hours are in the page's language.
+- axios 0.35 and druxt-auth 0.5.1, as Druxt 0.26 asks for. `vue`, `vuex` and
+  `druxt-search` are no longer dependencies of the site's own.
 
 ### Fixed
 

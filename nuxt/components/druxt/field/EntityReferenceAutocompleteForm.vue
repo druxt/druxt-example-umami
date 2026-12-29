@@ -24,7 +24,7 @@
         v-model="query"
         autocomplete="off"
         class="edit-control"
-        :placeholder="`Search ${nouns}`"
+        :placeholder="$t('nav.search')"
         type="text"
         @input="search"
         @keydown.escape="changing = false"
@@ -66,7 +66,6 @@ export default {
       `${(schema.settings.storage || {}).target_type}--${
         (schema.settings.storage || {}).target_type
       }`,
-    nouns: ({ type }) => `${(type || '').split('--')[0]}s`,
   },
 
   watch: {

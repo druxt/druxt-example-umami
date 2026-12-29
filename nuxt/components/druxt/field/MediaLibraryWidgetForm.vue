@@ -13,8 +13,8 @@
       <div class="edit-media__body">
         <span class="edit-media__name">{{ filename }}</span>
         <span class="edit-field__description">
-          <template v-if="width">{{ width }} × {{ height }} · </template>Media
-          image
+          <template v-if="width">{{ width }} × {{ height }} · </template
+          >{{ $t('form.mediaImage') }}
         </span>
         <span class="edit-media__actions">
           <button type="button" @click="$bvModal.show(browserId)">
@@ -214,10 +214,11 @@ export default {
         this.$emit('input', relationship([{ type, id: data.data.id }], false))
         this.$nextTick(this.load)
       } catch (e) {
-        this.uploadError = `The photograph could not be uploaded. ${
-          (((e.response || {}).data || {}).errors || [{}])[0].detail ||
-          'Sign in to add a picture.'
-        }`
+        this.uploadError = this.$t('form.uploadFailed', {
+          reason:
+            (((e.response || {}).data || {}).errors || [{}])[0].detail ||
+            this.$t('form.signInToUpload'),
+        })
       }
       this.uploading = false
       this.$refs.file.value = ''
@@ -262,8 +263,7 @@ export default {
         })
         this.media = data.data
       } catch (e) {
-        this.altError =
-          'The alt text could not be saved. Sign in with an account that may edit media.'
+        this.altError = this.$t('form.altFailed')
       }
     },
   },

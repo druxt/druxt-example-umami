@@ -9,16 +9,16 @@ Vue.use(VueI18n)
 /**
  * The frontend's own words, in the language of the page. Drupal's content,
  * menus, labels and view titles arrive translated; this covers the chrome
- * and the notes the templates add, keyed by the route's language prefix.
+ * and the notes the templates add, keyed by the route's language.
  */
 export default ({ app }) => {
   app.i18n = new VueI18n({
-    locale: langcodeOf(app.context.route.path),
+    locale: langcodeOf(app.context.route),
     fallbackLocale: 'en',
     messages: { en, es },
     silentFallbackWarn: true,
   })
   app.router.afterEach((to) => {
-    app.i18n.locale = langcodeOf(to.path)
+    app.i18n.locale = langcodeOf(to)
   })
 }
