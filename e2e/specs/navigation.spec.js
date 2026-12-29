@@ -106,4 +106,21 @@ test.describe('navigation', () => {
     await page.waitForURL(/\/en\/recipes$/)
     await expect.poll(scrollY(page)).toBe(0)
   })
+
+  // The site keeps its header and footer from page to page, and makes only
+  // the front page's own blocks again on the way back.
+  test('the front page has its blocks on the way back', async ({ page }) => {
+    await visit(page, '/en')
+    const parts = ['.featured-strip a', '.carousel__slide']
+    const before = []
+    for (const part of parts) before.push(await page.locator(part).count())
+    expect(before[0]).toBeGreaterThan(0)
+    await page.locator('a[href="/en/recipes"]:visible').first().click()
+    await page.waitForURL(/\/en\/recipes$/)
+    await expect(page.locator(parts[0])).toHaveCount(0)
+    await page.goBack()
+    await page.waitForURL(/\/en$/)
+    for (const [index, part] of parts.entries())
+      await expect(page.locator(part)).toHaveCount(before[index])
+  })
 })
