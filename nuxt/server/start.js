@@ -24,7 +24,12 @@ const { attachSockets } = require('@druxt-contrib/sockets/server')
 const { createServerMiddleware } = require('druxt-auth/server')
 const { createProxyMiddleware } = require('http-proxy-middleware')
 const { previewRoute } = require('../lib/site')
-const { createDrupalProxy, isDrupalPath, waitForDrupal } = require('./drupal')
+const {
+  createDrupalProxy,
+  isDrupalPath,
+  searchFeedKey,
+  waitForDrupal,
+} = require('./drupal')
 const liveHandlers = require('./live/handlers')
 const { isReadable } = require('./readable')
 const { closeOthers } = require('./upgrades')
@@ -190,7 +195,7 @@ const compressionFor = (req, type) => {
 // The running `nuxt generate`, stopped with the server.
 let building = null
 
-const generate = (dir) =>
+const generate = (dir, searchFeed) =>
   new Promise((resolve, reject) => {
     const bin = path.join(rootDir, 'node_modules', 'nuxt', 'bin', 'nuxt.js')
     const child = spawn(process.execPath, [bin, 'generate'], {
@@ -203,6 +208,7 @@ const generate = (dir) =>
         API_PROXY: '1',
         PUBLIC_BASE_URL: env.PUBLIC_BASE_URL || '',
         GENERATE_DIR: dir,
+        SEARCH_FEED: searchFeed,
         LOOPBACK_ORIGIN: siteOrigin,
         LOOPBACK_PORT: String(port),
         NODE_OPTIONS: `${env.NODE_OPTIONS || ''} --require ${loopback}`.trim(),
@@ -271,7 +277,9 @@ const cycle = async () => {
     const started = Date.now()
     try {
       fs.rmSync(next, { recursive: true, force: true })
-      await generate(next)
+      // The webpack build makes the search index, so a new set of content
+      // needs a new build. An index from before a reinstall finds nothing.
+      await generate(next, await searchFeedKey(drupalUrl))
       fs.renameSync(next, dir)
     } catch (error) {
       setPhase('failed')

@@ -113,6 +113,9 @@ The demo is a site without releases, so changes are grouped by date.
   Spanish, where they read in English before. The difficulty's choices
   come from Drupal's translation of the field, and "Difícil" is spelt
   right in it.
+- Search results have their cards again after a deploy. The site kept the
+  search index from its earlier build, which named the content of the Drupal
+  installed before.
 - The recipe's times, servings and difficulty stay on one line in the edit
   form when a label wraps, as "Tiempo de preparación" does in Spanish, or an
   error shows under one of them.

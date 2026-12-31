@@ -9,6 +9,10 @@ const baseUrl = process.env.BASE_URL || 'http://druxt-js-demo-umami.ddev.site'
 // from it in this file.
 const mock = process.env.DRUXT_MOCK === '1'
 
+// Not read by the site. `nuxt generate` keeps its webpack build, and the search
+// index in it, until a variable named in this file changes. server/start.js
+// sets this one from Drupal's content: process.env.SEARCH_FEED
+
 // GA4 for the demo sites, as a plain gtag.js snippet: the Nuxt analytics
 // modules need Universal Analytics or Nuxt 3. Lagoon types only the live
 // branch as production, and the hostname check keeps its Lagoon routes out too.
